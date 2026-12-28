@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './Auth.css';
+import { FaShieldAlt, FaEnvelope, FaLock } from 'react-icons/fa';
+import './AdminLogin.css';
 
 const ADMIN_EMAIL    = 'admin@smartprofile.com';
 const ADMIN_PASSWORD = 'Admin@2025#SP';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
-  const [fields, setFields] = useState({ email: '', password: '' });
-  const [error, setError]   = useState('');
+  const [fields, setFields]   = useState({ email: '', password: '' });
+  const [error, setError]     = useState('');
   const [loading, setLoading] = useState(false);
 
   function set(k, v) { setFields(f => ({ ...f, [k]: v })); setError(''); }
@@ -21,47 +22,92 @@ export default function AdminLogin() {
         sessionStorage.setItem('sp_admin', '1');
         navigate('/admin/dashboard');
       } else {
-        setError('Invalid credentials.');
+        setError('Invalid email or password.');
       }
       setLoading(false);
-    }, 400);
+    }, 500);
   }
 
   return (
-    <div className="auth-page">
-      <div className="aurora-bg" aria-hidden="true"/>
-      <div className="grid-dots"  aria-hidden="true"/>
-      <div className="auth-center">
-        <div className="auth-card glass">
-          <div className="auth-logo">
-            <div className="logo-mark" style={{ background: 'linear-gradient(135deg,#ff6fb5,#9b5cff)' }}>A</div>
-            <span className="logo-text">Admin Panel</span>
-          </div>
-          <h1 className="auth-title">Admin Login</h1>
-          <p className="auth-sub">Restricted access only</p>
+    <div className="adml-page">
+      {/* Background blobs */}
+      <div className="adml-blob adml-blob-1"/>
+      <div className="adml-blob adml-blob-2"/>
 
-          <form onSubmit={submit} noValidate>
-            <div className="field">
-              <label htmlFor="email">Email</label>
-              <input
-                id="email" type="email" placeholder="admin@smartprofile.com"
-                value={fields.email} onChange={e => set('email', e.target.value)}
-                autoComplete="off"
-              />
+      <div className="adml-card">
+        {/* Left panel */}
+        <div className="adml-left">
+          <div className="adml-left-icon">
+            <FaShieldAlt size={36} color="#fff"/>
+          </div>
+          <h2 className="adml-left-title">Admin Console</h2>
+          <p className="adml-left-sub">Manage users, profiles, and platform analytics from one place.</p>
+          <div className="adml-left-features">
+            {['User management', 'Profile analytics', 'Publish control', 'Delete access'].map(f => (
+              <div className="adml-feature" key={f}>
+                <span className="adml-feature-dot"/>
+                {f}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right panel */}
+        <div className="adml-right">
+          <div className="adml-right-header">
+            <div className="adml-right-logo">
+              <FaShieldAlt size={18} color="#6c63ff"/>
             </div>
-            <div className="field">
-              <label htmlFor="password">Password</label>
-              <input
-                id="password" type="password" placeholder="••••••••"
-                value={fields.password} onChange={e => set('password', e.target.value)}
-                autoComplete="off"
-              />
+            <span className="adml-right-brand">SmartProfile</span>
+          </div>
+
+          <h1 className="adml-title">Welcome back</h1>
+          <p className="adml-sub">Sign in to your admin account</p>
+
+          <form onSubmit={submit} noValidate className="adml-form">
+            <div className="adml-field">
+              <label className="adml-label">Email address</label>
+              <div className="adml-input-wrap">
+                <FaEnvelope size={14} className="adml-input-icon"/>
+                <input
+                  type="email"
+                  placeholder="admin@smartprofile.com"
+                  value={fields.email}
+                  onChange={e => set('email', e.target.value)}
+                  autoComplete="off"
+                  className="adml-input"
+                />
+              </div>
             </div>
-            {error && <p className="auth-err" role="alert">{error}</p>}
-            <button type="submit" className="btn btn-primary w-full auth-submit" disabled={loading}>
-              {loading ? 'Checking…' : 'Login'}
+
+            <div className="adml-field">
+              <label className="adml-label">Password</label>
+              <div className="adml-input-wrap">
+                <FaLock size={14} className="adml-input-icon"/>
+                <input
+                  type="password"
+                  placeholder="••••••••••"
+                  value={fields.password}
+                  onChange={e => set('password', e.target.value)}
+                  autoComplete="off"
+                  className="adml-input"
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="adml-error">{error}</div>
+            )}
+
+            <button type="submit" className="adml-submit" disabled={loading}>
+              {loading
+                ? <><span className="adml-btn-spinner"/> Signing in…</>
+                : 'Sign in to Admin'
+              }
             </button>
           </form>
+
+          <p className="adml-footer">Restricted access — authorized personnel only.</p>
         </div>
       </div>
     </div>

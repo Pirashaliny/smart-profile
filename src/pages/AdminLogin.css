@@ -1,0 +1,230 @@
+/* =============================================
+   ADMIN LOGIN — Professional Design
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.adml-page {
+  min-height: 100vh;
+  background: #0b0d14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background blobs */
+.adml-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.adml-blob-1 {
+  width: 500px; height: 500px;
+  background: #6c63ff;
+  top: -150px; left: -150px;
+}
+.adml-blob-2 {
+  width: 400px; height: 400px;
+  background: #38d5ff;
+  bottom: -100px; right: -100px;
+}
+
+/* Card */
+.adml-card {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  min-height: 520px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+
+/* ── Left panel ── */
+.adml-left {
+  flex: 0 0 340px;
+  background: linear-gradient(145deg, #1a1535 0%, #0f1120 60%, #131830 100%);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.adml-left::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(108,99,255,0.2), transparent 70%);
+  top: -80px; right: -80px;
+  pointer-events: none;
+}
+.adml-left-icon {
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #6c63ff, #38d5ff);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(108,99,255,0.35);
+}
+.adml-left-title {
+  font: 800 24px 'Inter', sans-serif;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.adml-left-sub {
+  font: 400 13px 'Inter', sans-serif;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.adml-left-features { display: flex; flex-direction: column; gap: 12px; }
+.adml-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 13px 'Inter', sans-serif;
+  color: rgba(255,255,255,0.55);
+}
+.adml-feature-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6c63ff, #38d5ff);
+  flex-shrink: 0;
+}
+
+/* ── Right panel ── */
+.adml-right {
+  flex: 1;
+  background: #0f1120;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.adml-right-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.adml-right-logo {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: rgba(108,99,255,0.15);
+  border: 1px solid rgba(108,99,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+}
+.adml-right-brand {
+  font: 700 14px 'Inter', sans-serif;
+  color: rgba(255,255,255,0.6);
+}
+.adml-title {
+  font: 800 26px 'Inter', sans-serif;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.adml-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 32px;
+}
+
+/* Form */
+.adml-form { display: flex; flex-direction: column; gap: 18px; }
+.adml-field { display: flex; flex-direction: column; gap: 7px; }
+.adml-label {
+  font: 600 12px 'Inter', sans-serif;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.03em;
+}
+.adml-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 13px 16px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.adml-input-wrap:focus-within {
+  border-color: rgba(108,99,255,0.5);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.1);
+}
+.adml-input-icon { color: rgba(255,255,255,0.25); flex-shrink: 0; }
+.adml-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font: 400 14px 'Inter', sans-serif;
+  color: #fff;
+  width: 100%;
+}
+.adml-input::placeholder { color: rgba(255,255,255,0.2); }
+
+.adml-error {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(255,80,80,0.08);
+  border: 1px solid rgba(255,80,80,0.2);
+  color: #ff8080;
+  font: 500 13px 'Inter', sans-serif;
+}
+
+.adml-submit {
+  margin-top: 4px;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6c63ff, #38d5ff);
+  border: none;
+  color: #fff;
+  font: 700 14px 'Inter', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s, transform 0.15s;
+  letter-spacing: 0.01em;
+}
+.adml-submit:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.adml-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.adml-btn-spinner {
+  width: 15px; height: 15px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: adm-rotate 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes adm-rotate { to { transform: rotate(360deg); } }
+
+.adml-footer {
+  margin-top: 24px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .adml-left { display: none; }
+  .adml-right { padding: 36px 28px; }
+  .adml-card { max-width: 440px; }
+}
