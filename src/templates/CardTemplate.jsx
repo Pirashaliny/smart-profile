@@ -1,26 +1,30 @@
 import { useState } from 'react';
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './CardTemplate.css';
 
 /* ── Shared link builder ── */
 function links(d) {
   return [
-    { label: 'Save Contact', icon: '👤', bg: '#3B7FED', action: () => saveContact(d) },
-    { label: 'Call',         icon: '📞', bg: '#34C759', href: d.phone    && 'tel:'+d.phone },
-    { label: 'Email',        icon: '✉️',  bg: '#FF9500', href: d.email    && 'mailto:'+d.email },
-    { label: 'WhatsApp',     icon: '💬', bg: '#25D366', href: d.whatsapp && 'https://wa.me/'+d.whatsapp.replace(/\D/g,'') },
-    { label: 'Website',      icon: '🌐', bg: '#5856D6', href: d.website  && web(d.website) },
-    { label: 'Instagram',    icon: '📸', bg: 'linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366)', href: d.instagram && web(d.instagram) },
-    { label: 'LinkedIn',     icon: '💼', bg: '#0077B5', href: d.linkedin  && web(d.linkedin) },
-    { label: 'Location',     icon: '📍', bg: '#FF3B30', href: d.location  && 'https://maps.google.com/?q='+encodeURIComponent(d.location) },
-    { label: 'Google Review',icon: '⭐', bg: '#FBBC04', href: d.review    && web(d.review) },
+    { label: 'Save Contact', bg: '#3B7FED', action: () => saveContact(d) },
+    { label: 'Call',         bg: '#34C759', href: d.phone    && 'tel:'+d.phone },
+    { label: 'Email',        bg: '#FF9500', href: d.email    && 'mailto:'+d.email },
+    { label: 'WhatsApp',     bg: '#25D366', href: d.whatsapp && 'https://wa.me/'+d.whatsapp.replace(/\D/g,'') },
+    { label: 'Website',      bg: '#5856D6', href: d.website  && web(d.website) },
+    { label: 'Instagram',    bg: 'linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366)', href: d.instagram && web(d.instagram) },
+    { label: 'LinkedIn',     bg: '#0077B5', href: d.linkedin  && web(d.linkedin) },
+    { label: 'Location',     bg: '#FF3B30', href: d.location  && 'https://maps.google.com/?q='+encodeURIComponent(d.location) },
+    { label: 'Google Review',bg: '#FBBC04', href: d.review    && web(d.review) },
   ].filter(x => x.href || x.action);
 }
 
 function LinkBtn({ item, style }) {
+  const IconComp = ICON_MAP[item.label];
   const inner = (
     <>
-      <span className="cb-icon" style={{ background: item.bg }}>{item.icon}</span>
+      <span className="cb-icon" style={{ background: item.bg }}>
+        {IconComp ? <IconComp size={18} color="#fff" /> : null}
+      </span>
       <span className="cb-label">{item.label}</span>
       <span className="cb-arrow">›</span>
     </>

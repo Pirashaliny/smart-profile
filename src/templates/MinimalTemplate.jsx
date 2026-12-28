@@ -5,6 +5,7 @@
    monochrome with single accent colour
    ============================================= */
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './MinimalTemplate.css';
 
 export default function MinimalTemplate({ p }) {

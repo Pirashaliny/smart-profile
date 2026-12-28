@@ -1,4 +1,5 @@
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './MagazineTemplate.css';
 
 export default function MagazineTemplate({ p }) {

@@ -1,4 +1,5 @@
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './TimelineTemplate.css';
 
 export default function TimelineTemplate({ p }) {
@@ -57,7 +58,7 @@ export default function TimelineTemplate({ p }) {
         {timelineItems.map((item, i) => (
           <div key={i} className="tl-item">
             <div className="tl-dot" style={{ background: i % 2 === 0 ? a : b, boxShadow: `0 0 12px ${i % 2 === 0 ? a : b}60` }}>
-              {item.icon}
+              {(() => { const IC = ICON_MAP[item.label]; return IC ? <IC size={18} color="#fff" /> : null; })()}
             </div>
             <div className="tl-card">
               <div className="tl-card-label" style={{ color: i % 2 === 0 ? a : b }}>{item.label}</div>

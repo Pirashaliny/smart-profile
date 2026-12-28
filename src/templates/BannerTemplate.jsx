@@ -5,6 +5,7 @@
    bento-style project grid
    ============================================= */
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './BannerTemplate.css';
 
 export default function BannerTemplate({ p }) {

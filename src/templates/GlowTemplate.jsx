@@ -4,6 +4,7 @@
    floating avatar, radial glow, pill buttons
    ============================================= */
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './GlowTemplate.css';
 
 export default function GlowTemplate({ p }) {

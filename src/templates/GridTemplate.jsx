@@ -1,4 +1,5 @@
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './GridTemplate.css';
 
 export default function GridTemplate({ p }) {

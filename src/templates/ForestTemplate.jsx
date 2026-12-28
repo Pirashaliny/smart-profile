@@ -1,4 +1,5 @@
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './ForestTemplate.css';
 
 export default function ForestTemplate({ p }) {
@@ -7,14 +8,14 @@ export default function ForestTemplate({ p }) {
   const skills = (d.skills || '').split(',').map(s => s.trim()).filter(Boolean);
   const services = (d.services || '').split(',').map(s => s.trim()).filter(Boolean);
   const links = [
-    { label: 'Call', icon: '📞', href: d.phone && 'tel:' + d.phone },
-    { label: 'Email', icon: '✉️', href: d.email && 'mailto:' + d.email },
-    { label: 'WhatsApp', icon: '💬', href: d.whatsapp && 'https://wa.me/' + d.whatsapp.replace(/\D/g, '') },
-    { label: 'Website', icon: '🌐', href: d.website && web(d.website) },
-    { label: 'Instagram', icon: '📸', href: d.instagram && web(d.instagram) },
-    { label: 'LinkedIn', icon: '💼', href: d.linkedin && web(d.linkedin) },
-    { label: 'Location', icon: '📍', href: d.location && 'https://maps.google.com/?q=' + encodeURIComponent(d.location) },
-    { label: 'Review', icon: '⭐', href: d.review && web(d.review) },
+    { label: 'Call', href: d.phone && 'tel:' + d.phone },
+    { label: 'Email', href: d.email && 'mailto:' + d.email },
+    { label: 'WhatsApp', href: d.whatsapp && 'https://wa.me/' + d.whatsapp.replace(/\D/g, '') },
+    { label: 'Website', href: d.website && web(d.website) },
+    { label: 'Instagram', href: d.instagram && web(d.instagram) },
+    { label: 'LinkedIn', href: d.linkedin && web(d.linkedin) },
+    { label: 'Location', href: d.location && 'https://maps.google.com/?q=' + encodeURIComponent(d.location) },
+    { label: 'Google Review', href: d.review && web(d.review) },
   ].filter(x => x.href);
 
   return (

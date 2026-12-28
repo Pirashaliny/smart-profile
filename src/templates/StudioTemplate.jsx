@@ -4,6 +4,7 @@
    circle, cream body, dark contact panel
    ============================================= */
 import { web, saveContact, THEME_COLORS } from './utils';
+import { ICON_MAP } from './icons';
 import './StudioTemplate.css';
 
 export default function StudioTemplate({ p }) {
