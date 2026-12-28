@@ -12,12 +12,15 @@
 <body>
   <div id="root"></div>
   <script>
-    (function (l) {
+    (function(l) {
       if (l.search[1] === '/') {
-        var decoded = l.search.slice(1).split('&').map(function (s) {
+        var decoded = l.search.slice(1).split('&').map(function(s) {
           return s.replace(/~and~/g, '&');
         }).join('?');
-        var base = l.pathname.replace(/\/$/, '');
+        // base is everything up to and including the repo name segment
+        // e.g. /smart-profile  (no trailing slash)
+        var segmentsToKeep = 1; // number of path segments in BASE_URL (repo name = 1)
+        var base = l.pathname.split('/').slice(0, 1 + segmentsToKeep).join('/');
         window.history.replaceState(null, null, base + decoded + l.hash);
       }
     })(window.location);
