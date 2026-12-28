@@ -17,10 +17,7 @@
         var decoded = l.search.slice(1).split('&').map(function(s) {
           return s.replace(/~and~/g, '&');
         }).join('?');
-        // base is everything up to and including the repo name segment
-        // e.g. /smart-profile  (no trailing slash)
-        var segmentsToKeep = 1; // number of path segments in BASE_URL (repo name = 1)
-        var base = l.pathname.split('/').slice(0, 1 + segmentsToKeep).join('/');
+        var base = l.pathname.split('/').slice(0, 2).join('/');
         window.history.replaceState(null, null, base + decoded + l.hash);
       }
     })(window.location);
