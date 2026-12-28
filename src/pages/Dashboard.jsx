@@ -1,0 +1,421 @@
+import { useEffect, useState, useRef } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import QRCode from 'qrcode';
+import { db, appUrl } from '../supabase';
+import ProfileTemplate, { TEMPLATES, THEMES } from '../templates/index';
+import { readCV } from '../cv';
+import Nav from '../components/Nav';
+import './Dashboard.css';
+
+const FIELDS = [
+  { k: 'name',      label: 'Full name',          req: true,  type: 'text'  },
+  { k: 'position',  label: 'Position / Title',   req: true,  type: 'text'  },
+  { k: 'company',   label: 'Company',            req: false, type: 'text'  },
+  { k: 'phone',     label: 'Phone number',       req: false, type: 'tel'   },
+  { k: 'email',     label: 'Email address',      req: false, type: 'email' },
+  { k: 'whatsapp',  label: 'WhatsApp number',    req: false, type: 'tel'   },
+  { k: 'website',   label: 'Website URL',        req: false, type: 'url'   },
+  { k: 'instagram', label: 'Instagram URL',      req: false, type: 'url'   },
+  { k: 'linkedin',  label: 'LinkedIn URL',       req: false, type: 'url'   },
+  { k: 'location',  label: 'Location / City',    req: false, type: 'text'  },
+  { k: 'review',    label: 'Google Review link', req: false, type: 'url'   },
+  { k: 'about',     label: 'About / Bio',        req: false, type: 'area'  },
+  { k: 'skills',    label: 'Skills (comma separated)',   req: false, type: 'text' },
+  { k: 'services',  label: 'Services (comma separated)', req: false, type: 'text' },
+];
+
+function validate(p) {
+  const e = {};
+  const d = p.data || {};
+  const digits = v => (v || '').replace(/\D/g, '').length;
+  if (!d.name || d.name.trim().length < 2) e.name = 'Full name required.';
+  if (!d.position || !d.position.trim())   e.position = 'Position required.';
+  if (!/^[a-z0-9-]{3,30}$/.test(p.username || '')) e.username = 'Link: 3–30 chars, letters/numbers/dashes only.';
+  if (d.phone    && (digits(d.phone)    < 9 || digits(d.phone)    > 15)) e.phone    = '9–15 digits.';
+  if (d.whatsapp && (digits(d.whatsapp) < 9 || digits(d.whatsapp) > 15)) e.whatsapp = '9–15 digits.';
+  if (d.email    && !/^\S+@\S+\.\S+$/.test(d.email))    e.email    = 'Invalid email.';
+  if (d.instagram && !/instagram\.com/i.test(d.instagram)) e.instagram = 'Must be instagram.com link.';
+  if (d.linkedin  && !/linkedin\.com/i.test(d.linkedin))   e.linkedin  = 'Must be linkedin.com link.';
+  return e;
+}
+
+export default function Dashboard() {
+  const navigate   = useNavigate();
+  const [p, setP]  = useState(null);
+  const [tab, setTab] = useState('details');
+  const [errors, setErrors] = useState({});
+  const [msg, setMsg]       = useState({ text: '', type: '' });
+  const [qr, setQr]         = useState('');
+  const [saving, setSaving] = useState(false);
+  const [cvBusy, setCvBusy] = useState(false);
+
+  /* ── Load profile ── */
+  useEffect(() => {
+    db.auth.getSession().then(async ({ data: { session } }) => {
+      if (!session) { navigate('/login'); return; }
+      const id = session.user.id;
+      const { data, error } = await db.from('portfolios').select('*').eq('id', id).maybeSingle();
+      if (error) { flash(error.message, 'error'); return; }
+      setP(data || { id, username: '', data: {}, template: 'card', theme: 'blue', published: false });
+    });
+  }, []);
+
+  function flash(text, type = 'ok') {
+    setMsg({ text, type });
+    if (type === 'ok') setTimeout(() => setMsg({ text: '', type: '' }), 5000);
+  }
+
+  /* setters */
+  function setField(k, v) {
+    setP(prev => ({ ...prev, data: { ...prev.data, [k]: v } }));
+    setErrors(prev => ({ ...prev, [k]: '' }));
+  }
+  function setMeta(k, v) {
+    setP(prev => ({ ...prev, [k]: v }));
+    setErrors(prev => ({ ...prev, [k]: '' }));
+  }
+
+  /* ── Upload image ── */
+  async function uploadImg(file, done) {
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { flash('PNG, JPG or WebP only.', 'error'); return; }
+    if (file.size > 5e6) { flash('Max 5 MB.', 'error'); return; }
+    const ext  = file.type.split('/')[1];
+    const path = `${p.id}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await db.storage.from('media').upload(path, file);
+    if (error) { flash(error.message, 'error'); return; }
+    done(db.storage.from('media').getPublicUrl(path).data.publicUrl);
+  }
+
+  /* ── CV auto-fill ── */
+  async function fillCV(file) {
+    if (!file) return;
+    setCvBusy(true);
+    try {
+      const o = await readCV(file);
+      setP(prev => {
+        const nd = { ...prev.data };
+        for (const k in o) if (o[k] && !nd[k]) nd[k] = o[k];
+        return { ...prev, data: nd };
+      });
+      flash('CV read — check every field before publishing.', 'ok');
+    } catch {
+      flash('Could not read PDF. Try a text-based PDF.', 'error');
+    } finally {
+      setCvBusy(false);
+    }
+  }
+
+  /* ── Save / Publish ── */
+  async function save(publish) {
+    const errs = validate(p);
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      flash('Fix the highlighted fields first.', 'error');
+      setTab('details');
+      return;
+    }
+    setSaving(true);
+    const row = { ...p, published: publish };
+    const { error } = await db.from('portfolios').upsert(row);
+    setSaving(false);
+    if (error) {
+      flash(error.code === '23505' ? 'That link name is already taken.' : error.message, 'error');
+      return;
+    }
+    setP(row);
+    if (publish) {
+      const url = appUrl(p.username);
+      setQr(await QRCode.toDataURL(url, { width: 180, color: { dark: '#0d1024', light: '#f4f6ff' } }));
+      flash(`Live at ${url}`, 'ok');
+    } else {
+      setQr('');
+      flash('Saved as draft.', 'ok');
+    }
+  }
+
+  /* ── Delete ── */
+  async function deleteProfile() {
+    if (!window.confirm('Delete your profile permanently?')) return;
+    const { error } = await db.from('portfolios').delete().eq('id', p.id);
+    if (error) { flash(error.message, 'error'); return; }
+    navigate('/');
+  }
+
+  async function logout() {
+    await db.auth.signOut();
+    navigate('/');
+  }
+
+  /* ── Project helpers ── */
+  const d = p?.data || {};
+  const projects = d.projects || [];
+  function addProject()       { setField('projects', [...projects, { name: '', category: '', link: '', image: '' }]); }
+  function removeProject(i)   { setField('projects', projects.filter((_, j) => j !== i)); }
+  function editProject(i,k,v) { setField('projects', projects.map((x,j) => j===i ? {...x,[k]:v} : x)); }
+
+  /* ── Loading state ── */
+  if (!p) return (
+    <div className="dash-loading">
+      <div className="dash-spinner" />
+    </div>
+  );
+
+  const profileUrl = appUrl(p.username);
+
+  return (
+    <div className="dash-page">
+      <div className="aurora-bg" aria-hidden="true"/>
+      <div className="grid-dots"  aria-hidden="true"/>
+      <Nav />
+
+      <div className="dash-container">
+        <div className="dash-layout">
+
+          {/* ════════════ SIDEBAR ════════════ */}
+          <aside className="dash-sidebar glass">
+
+            {/* User info */}
+            <div className="ds-user">
+              {d.photo
+                ? <img src={d.photo} alt="" className="ds-avatar"/>
+                : <div className="ds-avatar ds-avatar-ph">{(d.name||'?')[0].toUpperCase()}</div>
+              }
+              <div className="ds-user-text">
+                <p className="ds-name">{d.name || 'Your Name'}</p>
+                <p className="ds-link">
+                  {p.username ? `/${p.username}` : 'No link set'}
+                  {p.published && <span className="ds-live-dot" title="Live"/>}
+                </p>
+              </div>
+            </div>
+
+            {/* Tab nav */}
+            <nav className="ds-nav">
+              {[
+                { id: 'details', label: 'Details',  icon: '📝' },
+                { id: 'design',  label: 'Design',   icon: '🎨' },
+                { id: 'preview', label: 'Preview',  icon: '👁' },
+              ].map(t => (
+                <button key={t.id}
+                  className={`ds-tab${tab === t.id ? ' active' : ''}`}
+                  onClick={() => setTab(t.id)}>
+                  <span className="ds-tab-icon">{t.icon}</span>
+                  {t.label}
+                </button>
+              ))}
+            </nav>
+
+            {/* Actions */}
+            <div className="ds-actions">
+              <button className="btn btn-primary" style={{width:'100%'}} onClick={() => save(true)} disabled={saving}>
+                {saving ? 'Saving…' : p.published ? '✓ Update & publish' : 'Publish'}
+              </button>
+              <button className="btn" style={{width:'100%'}} onClick={() => save(false)} disabled={saving}>
+                {p.published ? 'Unpublish' : 'Save draft'}
+              </button>
+              {p.published && p.username && (
+                <a href={profileUrl} target="_blank" rel="noopener noreferrer"
+                  className="btn btn-ghost" style={{width:'100%',textAlign:'center'}}>
+                  View profile →
+                </a>
+              )}
+            </div>
+
+            {/* Message */}
+            {msg.text && (
+              <div className={`ds-msg ${msg.type}`} role="alert">{msg.text}</div>
+            )}
+
+            {/* QR */}
+            {qr && p.published && (
+              <div className="ds-qr-block">
+                <img src={qr} alt="QR" width="150" height="150"/>
+                <a href={`https://wa.me/?text=${encodeURIComponent('My profile: '+profileUrl)}`}
+                  target="_blank" rel="noopener noreferrer" className="btn btn-sm" style={{width:'100%',textAlign:'center'}}>
+                  Share on WhatsApp
+                </a>
+              </div>
+            )}
+
+            {/* Danger */}
+            <div className="ds-danger">
+              <button className="btn btn-danger btn-sm" onClick={deleteProfile}>Delete</button>
+              <button className="btn btn-sm" onClick={logout}>Logout</button>
+            </div>
+
+          </aside>
+
+          {/* ════════════ MAIN ════════════ */}
+          <main className="dash-main">
+
+            {/* ── DETAILS TAB ── */}
+            {tab === 'details' && (
+              <div className="dash-section">
+                <h2 className="dash-title">Your details</h2>
+
+                {/* CV upload */}
+                <div className="ds-cv-box glass">
+                  <span className="ds-cv-icon">📄</span>
+                  <div>
+                    <p className="ds-cv-title">Auto-fill from CV</p>
+                    <p className="ds-cv-sub">Upload a PDF — we'll fill your details automatically</p>
+                  </div>
+                  <label className="btn btn-sm" style={{marginLeft:'auto',flexShrink:0}}>
+                    {cvBusy ? 'Reading…' : 'Upload CV'}
+                    <input type="file" accept=".pdf" style={{display:'none'}}
+                      onChange={e => fillCV(e.target.files[0])}/>
+                  </label>
+                </div>
+
+                {/* Link name */}
+                <div className="ds-field">
+                  <label className="ds-label">Your link name <span className="ds-req">*</span></label>
+                  <input type="text" placeholder="yourname"
+                    value={p.username}
+                    onChange={e => setMeta('username', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,''))}
+                    className={errors.username ? 'error' : ''}/>
+                  {errors.username && <span className="ds-err">{errors.username}</span>}
+                </div>
+
+                {/* All profile fields */}
+                <div className="ds-fields-grid">
+                  {FIELDS.map(({ k, label, req, type }) => (
+                    <div key={k} className={`ds-field${type === 'area' ? ' ds-field-full' : ''}`}>
+                      <label className="ds-label" htmlFor={`f-${k}`}>
+                        {label}{req && <span className="ds-req"> *</span>}
+                      </label>
+                      {type === 'area'
+                        ? <textarea id={`f-${k}`} placeholder={label} rows={4}
+                            value={d[k] || ''}
+                            onChange={e => setField(k, e.target.value)}
+                            className={errors[k] ? 'error' : ''}/>
+                        : <input id={`f-${k}`} type={type} placeholder={label}
+                            value={d[k] || ''}
+                            onChange={e => setField(k, e.target.value)}
+                            className={errors[k] ? 'error' : ''}/>
+                      }
+                      {errors[k] && <span className="ds-err">{errors[k]}</span>}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Photo & Logo */}
+                <div className="ds-uploads">
+                  <div className="ds-upload-slot glass">
+                    {d.photo
+                      ? <img src={d.photo} alt="" className="ds-upload-preview ds-upload-round"/>
+                      : <div className="ds-upload-ph">📷<small>Profile photo</small></div>
+                    }
+                    <label className="btn btn-sm">
+                      {d.photo ? 'Change photo' : 'Upload photo'}
+                      <input type="file" accept="image/png,image/jpeg,image/webp" style={{display:'none'}}
+                        onChange={e => uploadImg(e.target.files[0], u => setField('photo', u))}/>
+                    </label>
+                  </div>
+                  <div className="ds-upload-slot glass">
+                    {d.logo
+                      ? <img src={d.logo} alt="" className="ds-upload-preview ds-upload-logo"/>
+                      : <div className="ds-upload-ph">🏢<small>Company logo</small></div>
+                    }
+                    <label className="btn btn-sm">
+                      {d.logo ? 'Change logo' : 'Upload logo'}
+                      <input type="file" accept="image/png,image/jpeg,image/webp" style={{display:'none'}}
+                        onChange={e => uploadImg(e.target.files[0], u => setField('logo', u))}/>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Projects */}
+                <div className="ds-projects-wrap">
+                  <div className="ds-projects-header">
+                    <h3 className="ds-sub-title">Projects</h3>
+                    <button className="btn btn-sm" onClick={addProject}>+ Add project</button>
+                  </div>
+                  {projects.length === 0 && (
+                    <div className="ds-empty">No projects yet. Click "+ Add project" to add one.</div>
+                  )}
+                  {projects.map((x, i) => (
+                    <div key={i} className="ds-proj-card glass">
+                      <div className="ds-proj-fields">
+                        <input type="text" placeholder="Project name" value={x.name||''}
+                          onChange={e => editProject(i,'name',e.target.value)}/>
+                        <input type="text" placeholder="Category (website, app…)" value={x.category||''}
+                          onChange={e => editProject(i,'category',e.target.value)}/>
+                        <input type="url"  placeholder="Link URL" value={x.link||''}
+                          onChange={e => editProject(i,'link',e.target.value)}/>
+                      </div>
+                      <div className="ds-proj-side">
+                        {x.image && <img src={x.image} alt="" className="ds-proj-thumb"/>}
+                        <label className="btn btn-sm btn-ghost">
+                          📷 Screenshot
+                          <input type="file" accept="image/png,image/jpeg,image/webp" style={{display:'none'}}
+                            onChange={e => uploadImg(e.target.files[0], u => editProject(i,'image',u))}/>
+                        </label>
+                        <button className="btn btn-sm btn-danger" onClick={() => removeProject(i)}>Remove</button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+            )}
+
+            {/* ── DESIGN TAB ── */}
+            {tab === 'design' && (
+              <div className="dash-section">
+                <h2 className="dash-title">Choose design</h2>
+
+                <p className="ds-design-label">Template</p>
+                <div className="ds-templates-grid">
+                  {Object.entries(TEMPLATES).map(([key, tpl]) => (
+                    <button key={key}
+                      className={`ds-tpl-card${p.template === key ? ' active' : ''}`}
+                      onClick={() => setMeta('template', key)}>
+                      <span className="ds-tpl-icon">
+                        {{ card:'📱', dev:'💻', glow:'✨', color:'🎨', night:'🌙' }[key] || '◻'}
+                      </span>
+                      <span className="ds-tpl-name">{tpl.label}</span>
+                      <span className="ds-tpl-desc">{tpl.desc}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <p className="ds-design-label" style={{marginTop:8}}>Colour</p>
+                <div className="ds-themes-row">
+                  {THEMES.map(t => (
+                    <button key={t.key}
+                      className={`ds-theme-swatch${p.theme === t.key ? ' active' : ''}`}
+                      onClick={() => setMeta('theme', t.key)}
+                      title={t.label}>
+                      <div className="ds-theme-circle"
+                        style={{background:`linear-gradient(135deg,${t.colors[0]},${t.colors[1]})`}}/>
+                      <span>{t.label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="ds-live-preview glass">
+                  <p className="ds-preview-label">Live preview</p>
+                  <ProfileTemplate p={p}/>
+                </div>
+              </div>
+            )}
+
+            {/* ── PREVIEW TAB ── */}
+            {tab === 'preview' && (
+              <div className="dash-section">
+                <h2 className="dash-title">Preview</h2>
+                <p className="ds-preview-hint">This is exactly how your public profile looks.</p>
+                <div style={{display:'flex',justifyContent:'center'}}>
+                  <ProfileTemplate p={p}/>
+                </div>
+              </div>
+            )}
+
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}

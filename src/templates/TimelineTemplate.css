@@ -1,0 +1,33 @@
+.tl-tpl{width:100%;max-width:520px;margin:0 auto;background:#0a0c1a;font-family:'Manrope',sans-serif;color:#e8eaff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.tl-header{position:relative;overflow:hidden}
+.tl-header-glow{position:absolute;inset:0;pointer-events:none}
+.tl-header-inner{position:relative;z-index:1;padding:28px 24px;display:flex;align-items:center;gap:16px}
+.tl-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2.5px solid;flex-shrink:0}
+.tl-avatar-ph{display:flex;align-items:center;justify-content:center;font-size:32px;width:80px;height:80px;border-radius:50%;border:2px solid;flex-shrink:0}
+.tl-header-text{flex:1;min-width:0}
+.tl-company{font:700 10px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.tl-name{font:800 22px 'Manrope',sans-serif;letter-spacing:-.02em;color:#fff;margin:0 0 2px}
+.tl-role{font:500 13px 'Manrope',sans-serif;color:rgba(163,169,204,.8);margin:0 0 10px}
+.tl-header-actions{display:flex;gap:8px}
+.tl-save-btn{padding:8px 18px;border-radius:8px;border:none;color:#fff;font:700 12px 'Manrope',sans-serif;cursor:pointer;transition:opacity .14s}
+.tl-save-btn:hover{opacity:.85}
+.tl-company-logo{max-height:28px;max-width:70px;object-fit:contain;opacity:.6;margin-left:auto;flex-shrink:0}
+
+.tl-body{padding:28px 24px 24px 20px;position:relative;display:flex;flex-direction:column;gap:0}
+.tl-line{position:absolute;left:38px;top:0;bottom:0;width:2px;border-radius:2px}
+
+.tl-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;position:relative;z-index:1}
+.tl-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;position:relative;z-index:1;border:2px solid rgba(255,255,255,.1)}
+.tl-card{flex:1;min-width:0;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;margin-top:4px}
+.tl-card-label{font:700 10px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.tl-card-content{font:400 13px/1.65 'Manrope',sans-serif;color:rgba(163,169,204,.8);margin:0}
+.tl-links-grid{display:flex;flex-wrap:wrap;gap:7px}
+.tl-link-pill{padding:5px 12px;border-radius:999px;border:1px solid;font:600 11px 'Manrope',sans-serif;text-decoration:none;transition:opacity .14s}
+.tl-link-pill:hover{opacity:.7}
+.tl-proj-list{display:flex;flex-direction:column;gap:8px}
+.tl-proj-row{display:flex;align-items:center;gap:10px;padding-left:10px;border-left:2px solid}
+.tl-proj-thumb{width:40px;height:40px;border-radius:7px;object-fit:cover;flex-shrink:0}
+.tl-proj-name{font:600 12px 'Manrope',sans-serif;color:#e8eaff;text-decoration:none;display:block}
+.tl-proj-cat{font:500 10px 'Manrope',sans-serif;color:rgba(163,169,204,.5);text-transform:uppercase;letter-spacing:.05em}
+.tl-footer{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid;font-size:12px}
+.tl-footer span:first-child{font:700 13px 'Manrope',sans-serif;color:#fff}

@@ -1,0 +1,39 @@
+.retro-tpl{width:100%;max-width:520px;margin:0 auto;background:#0d0010;font-family:'Courier New',Courier,monospace;color:#e0d0ff;border-radius:12px;overflow:hidden;border:1px solid rgba(255,100,200,.2);box-shadow:0 0 40px rgba(255,100,200,.08),0 24px 60px rgba(0,0,0,.7);position:relative}
+.retro-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,100,200,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,100,200,.04) 1px,transparent 1px);background-size:28px 28px}
+.retro-scanline{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.12) 3px,rgba(0,0,0,.12) 4px);z-index:1}
+
+.retro-header{position:relative;z-index:2;padding:0}
+.retro-header-text{padding:10px 20px;display:flex;align-items:center;justify-content:space-between;font:900 18px 'Courier New',monospace;color:#fff;letter-spacing:.05em;text-transform:uppercase}
+.retro-star{font-size:16px}
+.retro-marquee-wrap{overflow:hidden;padding:6px 0;border-top:1px solid rgba(255,255,255,.2);font:600 11px 'Courier New',monospace;color:rgba(255,255,255,.7);letter-spacing:.04em}
+.retro-marquee{display:flex;white-space:nowrap;animation:retro-scroll 20s linear infinite}
+@keyframes retro-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.retro-hero{position:relative;z-index:2;padding:24px 20px;display:flex;align-items:center;gap:16px}
+.retro-avatar-box{width:80px;height:80px;border:2px solid;overflow:hidden;flex-shrink:0}
+.retro-avatar{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.1)saturate(.9)}
+.retro-avatar-ph{display:flex;align-items:center;justify-content:center;font-size:36px;width:100%;height:100%;color:#888}
+.retro-name-tag{display:inline-block;padding:5px 12px;font:900 16px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.retro-role{font:600 12px 'Courier New',monospace;color:#bbb;letter-spacing:.04em;margin-bottom:2px}
+.retro-company{font:400 11px 'Courier New',monospace;color:#888}
+
+.retro-dashed{border-top:2px dashed;margin:0 20px}
+.retro-block{position:relative;z-index:2;padding:16px 20px}
+.retro-block-header{padding:5px 12px;border:1px solid;border-radius:3px;font:700 11px 'Courier New',monospace;letter-spacing:.08em;margin-bottom:12px;display:inline-flex;align-items:center;gap:7px}
+.retro-about{font:400 13px/1.7 'Courier New',monospace;color:#bbb;margin:0;border-left:2px solid rgba(255,100,200,.3);padding-left:12px}
+.retro-cta-block{position:relative;z-index:2;padding:0 20px 16px}
+.retro-save-btn{padding:12px 20px;border:none;font:900 13px 'Courier New',monospace;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;transition:transform .1s;width:100%}
+.retro-save-btn:hover{transform:translate(-2px,-2px)}
+.retro-save-btn:active{transform:translate(2px,2px)}
+.retro-links-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.retro-link-btn{display:block;padding:9px 12px;border:1.5px solid;background:transparent;font:700 11px 'Courier New',monospace;text-decoration:none;letter-spacing:.04em;transition:all .12s;text-align:center}
+.retro-link-btn:hover{transform:translate(-1px,-1px)}
+.retro-tags{display:flex;flex-wrap:wrap;gap:7px}
+.retro-tag{padding:4px 10px;border:1.5px solid;font:700 10px 'Courier New',monospace;letter-spacing:.06em}
+.retro-proj-list{display:flex;flex-direction:column;gap:8px}
+.retro-proj-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid;background:rgba(255,255,255,.025)}
+.retro-proj-thumb{width:40px;height:40px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,.1)}
+.retro-proj-info{display:flex;flex-direction:column;gap:2px}
+.retro-proj-info a,.retro-proj-info span{font:700 12px 'Courier New',monospace;text-decoration:none}
+.retro-proj-info small{font:400 10px 'Courier New',monospace;color:#666;letter-spacing:.04em}
+.retro-footer{position:relative;z-index:2;padding:12px 20px;border-top:1px solid;display:flex;align-items:center;justify-content:space-between;font:400 10px 'Courier New',monospace;letter-spacing:.06em}

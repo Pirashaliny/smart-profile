@@ -1,0 +1,38 @@
+.noir-tpl{width:100%;max-width:520px;margin:0 auto;background:#0a0a0a;font-family:'Manrope',sans-serif;color:#e0e0e0;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.8)}
+.noir-hero{position:relative;height:280px;overflow:hidden}
+.noir-hero-photo{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:grayscale(30%) contrast(1.1)}
+.noir-hero-ph{background:#1a1a1a;width:100%;height:100%}
+.noir-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 100%)}
+.noir-hero-content{position:absolute;bottom:0;left:0;right:0;padding:20px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.noir-hero-logo{max-height:28px;max-width:70px;object-fit:contain;filter:brightness(0) invert(1);opacity:.6;align-self:flex-start}
+.noir-hero-text{display:flex;flex-direction:column;gap:4px}
+.noir-hero-rule{width:40px;height:3px;border-radius:2px;margin-bottom:6px}
+.noir-name{font:900 28px 'Manrope',sans-serif;letter-spacing:-.02em;color:#fff;margin:0;line-height:1.0}
+.noir-role{font:700 11px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.noir-company{font:400 12px 'Manrope',sans-serif;color:rgba(255,255,255,.5);margin:0}
+
+.noir-body{padding:0 24px}
+.noir-block{display:flex;gap:16px;padding:20px 0;border-top:1px solid rgba(255,255,255,.07)}
+.noir-block-num{font:800 11px 'Manrope',sans-serif;letter-spacing:.08em;min-width:24px;padding-top:2px}
+.noir-block-content{flex:1;display:flex;flex-direction:column;gap:10px}
+.noir-block-title{font:700 10px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(200,200,200,.6);margin-bottom:2px}
+.noir-block-content > p{font:400 13px/1.7 'Manrope',sans-serif;color:#aaa;margin:0}
+.noir-links{display:flex;flex-direction:column;gap:10px}
+.noir-save-btn{padding:9px 18px;border-radius:4px;border:1px solid;background:transparent;font:700 12px 'Manrope',sans-serif;cursor:pointer;width:fit-content;transition:opacity .14s;letter-spacing:.04em}
+.noir-save-btn:hover{opacity:.7}
+.noir-links-row{display:flex;flex-wrap:wrap;gap:8px}
+.noir-link{font:500 12px 'Manrope',sans-serif;text-decoration:none;transition:color .14s;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.noir-link:hover{color:#fff!important}
+.noir-tags{display:flex;flex-wrap:wrap;gap:7px}
+.noir-tag{padding:4px 11px;border-radius:2px;border:1px solid;font:500 11px 'Manrope',sans-serif}
+.noir-projects{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.noir-proj{border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:#111}
+.noir-proj-img{width:100%;height:70px;object-fit:cover;filter:grayscale(20%)}
+.noir-proj-info{padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.noir-proj-name{font:700 11px 'Manrope',sans-serif;text-decoration:none;color:#ddd}
+.noir-proj-cat{font:500 9px 'Manrope',sans-serif;color:#666;text-transform:uppercase;letter-spacing:.05em}
+.noir-footer{padding:16px 24px;display:flex;align-items:center;gap:10px;border-top:1px solid;background:#0a0a0a}
+.noir-footer-rule{width:3px;height:16px;border-radius:2px;flex-shrink:0}
+.noir-footer span{font:700 13px 'Manrope',sans-serif;color:#888;flex:1}
+.noir-hire{font:700 12px 'Manrope',sans-serif;text-decoration:none;letter-spacing:.04em;transition:opacity .14s}
+.noir-hire:hover{opacity:.7}

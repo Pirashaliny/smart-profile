@@ -1,0 +1,39 @@
+.forest-tpl{width:100%;max-width:520px;margin:0 auto;background:#f5f2ee;font-family:'Manrope',sans-serif;color:#1a3326;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.forest-hero{position:relative;height:220px}
+.forest-hero-bg{position:absolute;inset:0}
+.forest-wave{position:absolute;bottom:-1px;left:0;right:0;width:100%;height:60px}
+.forest-hero-content{position:absolute;inset:0;padding:28px 24px 50px;display:flex;align-items:center;gap:16px;z-index:1}
+.forest-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2.5px solid;flex-shrink:0;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.forest-avatar-ph{display:flex;align-items:center;justify-content:center;font-size:32px;width:80px;height:80px;border-radius:50%;border:2px solid;flex-shrink:0}
+.forest-company{font:700 10px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.forest-name{font:800 22px 'Manrope',sans-serif;letter-spacing:-.02em;color:#fff;margin:0 0 2px}
+.forest-role{font:500 13px 'Manrope',sans-serif;color:rgba(255,255,255,.75);margin:0}
+.forest-logo{max-height:20px;max-width:60px;object-fit:contain;opacity:.6;filter:brightness(0) invert(1);margin-top:4px}
+
+.forest-body{padding:16px 24px 20px;display:flex;flex-direction:column;gap:18px}
+.forest-about-wrap{display:flex;gap:12px;align-items:flex-start}
+.forest-leaf-accent{width:3px;min-height:100%;border-radius:3px;flex-shrink:0;align-self:stretch}
+.forest-about{font:400 14px/1.7 'Manrope',sans-serif;color:#444;margin:0}
+.forest-cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.forest-save-btn{padding:11px 20px;border-radius:10px;border:none;font:700 13px 'Manrope',sans-serif;cursor:pointer;transition:opacity .14s;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.forest-save-btn:hover{opacity:.85}
+.forest-hire-btn{padding:10px 20px;border-radius:10px;border:2px solid;background:transparent;font:700 13px 'Manrope',sans-serif;text-decoration:none;transition:all .14s}
+.forest-hire-btn:hover{background:#1a332610}
+
+.forest-section-title{font:700 10px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.forest-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.forest-contact-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid;background:#fff;text-decoration:none;transition:box-shadow .14s}
+.forest-contact-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.forest-contact-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.forest-contact-label{font:600 12px 'Manrope',sans-serif;color:#333}
+.forest-skills-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.forest-skill{padding:5px 12px;border-radius:999px;border:1px solid;font:600 12px 'Manrope',sans-serif}
+.forest-services-list{display:flex;flex-direction:column;gap:7px}
+.forest-service-row{padding:9px 12px;border-left:3px solid;font:500 13px 'Manrope',sans-serif;color:#333;background:#fff;border-radius:0 8px 8px 0}
+.forest-proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.forest-proj-card{border-radius:12px;overflow:hidden;border:1px solid #e0ddd6;border-top:3px solid;background:#fff}
+.forest-proj-card img{width:100%;height:80px;object-fit:cover}
+.forest-proj-body{padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.forest-proj-body a,.forest-proj-body span{font:700 12px 'Manrope',sans-serif;text-decoration:none;color:#1a3326}
+.forest-proj-body small{font:500 10px 'Manrope',sans-serif;color:#888;text-transform:uppercase;letter-spacing:.05em}
+.forest-footer{padding:14px 24px;display:flex;align-items:center;justify-content:space-between}

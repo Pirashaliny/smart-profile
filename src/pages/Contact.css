@@ -1,0 +1,310 @@
+.contact-page {
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+
+.contact-wrap {
+  padding: 110px 0 60px;
+}
+
+/* ── Header ── */
+.contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-h1 {
+  font: 900 clamp(40px, 5vw, 72px) 'Manrope', sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.contact-sub {
+  font-size: 17px;
+  color: var(--text2);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ── Grid ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ── Info column ── */
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-company-card {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Logo */
+.contact-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-logo-s {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #38d5ff, #8b6cff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 900 26px 'Manrope', sans-serif;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(56,213,255,0.35), 0 0 40px rgba(56,213,255,0.15);
+  flex-shrink: 0;
+}
+
+.contact-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.contact-logo-name {
+  font: 900 22px 'Manrope', sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.contact-logo-pvt {
+  font: 600 12px 'Manrope', sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.contact-tagline {
+  font: 600 12px 'Manrope', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-top: -8px;
+}
+
+.contact-info-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(56,213,255,0.3), transparent);
+}
+
+/* Info rows */
+.contact-info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(56,213,255,0.08);
+  border: 1px solid rgba(56,213,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+
+.contact-info-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contact-info-label {
+  font: 700 10px 'Manrope', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.contact-info-val {
+  font: 500 13px 'Manrope', sans-serif;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.contact-link {
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.contact-link:hover { color: var(--cyan); }
+
+/* Quick buttons */
+.contact-quick-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.contact-quick-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Map card */
+.contact-map {
+  padding: 0;
+  overflow: hidden;
+  min-height: 140px;
+}
+
+.contact-map-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, rgba(56,213,255,0.05), rgba(139,108,255,0.05));
+  min-height: 140px;
+  text-align: center;
+}
+
+.contact-map-pin {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(56,213,255,0.1);
+  border: 1px solid rgba(56,213,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  box-shadow: 0 0 24px rgba(56,213,255,0.2);
+}
+
+.contact-map-inner p {
+  font: 500 14px 'Manrope', sans-serif;
+  color: var(--text2);
+}
+
+/* ── Form column ── */
+.contact-form-card {
+  padding: 36px 32px;
+}
+
+.contact-form-title {
+  font: 800 24px 'Manrope', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.contact-form-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact-submit {
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 8px;
+  justify-content: center;
+}
+
+/* Success state */
+.contact-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.contact-sent-icon { font-size: 48px; }
+
+.contact-sent h3 {
+  font: 700 22px 'Manrope', sans-serif;
+  color: var(--text);
+}
+
+.contact-sent p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 320px;
+  line-height: 1.65;
+}
+
+/* Footer strip */
+.contact-footer-strip {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 20px 0;
+}
+
+.contact-footer-strip .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contact-footer-strip a {
+  color: var(--cyan);
+  transition: opacity 0.15s;
+}
+.contact-footer-strip a:hover { opacity: 0.75; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 360px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form-card { padding: 24px 20px; }
+  .contact-company-card { padding: 24px 20px; }
+  .contact-quick-btns { flex-direction: column; }
+}

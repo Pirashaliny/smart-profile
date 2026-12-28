@@ -1,0 +1,89 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { db } from '../supabase';
+import Nav from '../components/Nav';
+import './Auth.css';
+
+export default function Login() {
+  const navigate = useNavigate();
+  const [fields, setFields] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  const [msg, setMsg] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  function set(k, v) { setFields(f => ({ ...f, [k]: v })); setErrors(e => ({ ...e, [k]: '' })); }
+
+  function validate() {
+    const e = {};
+    if (!fields.email) e.email = 'Email is required.';
+    else if (!/^\S+@\S+\.\S+$/.test(fields.email)) e.email = 'Enter a valid email address.';
+    if (!fields.password) e.password = 'Password is required.';
+    setErrors(e);
+    return !Object.keys(e).length;
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    if (!validate()) return;
+    setLoading(true);
+    setMsg('');
+    const { error } = await db.auth.signInWithPassword({ email: fields.email, password: fields.password });
+    setLoading(false);
+    if (error) return setMsg(error.message);
+    navigate('/dashboard');
+  }
+
+  return (
+    <div className="auth-page">
+      <div className="aurora-bg" aria-hidden="true"/>
+      <div className="grid-dots"  aria-hidden="true"/>
+      <Nav />
+      <div className="auth-center">
+        <div className="auth-card glass">
+          <div className="auth-logo">
+            <div className="logo-mark">S</div>
+            <span className="logo-text">Smart Profile</span>
+          </div>
+          <h1 className="auth-title">Welcome back</h1>
+          <p className="auth-sub">Sign in to your account</p>
+
+          <form onSubmit={submit} noValidate>
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email" type="email" placeholder="you@example.com"
+                value={fields.email} onChange={e => set('email', e.target.value)}
+                className={errors.email ? 'error' : ''} autoComplete="email"
+              />
+              {errors.email && <span className="err-msg">{errors.email}</span>}
+            </div>
+
+            <div className="field">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password" type="password" placeholder="••••••••"
+                value={fields.password} onChange={e => set('password', e.target.value)}
+                className={errors.password ? 'error' : ''} autoComplete="current-password"
+              />
+              {errors.password && <span className="err-msg">{errors.password}</span>}
+            </div>
+
+            <div className="auth-forgot">
+              <Link to="/forgot-password">Forgot password?</Link>
+            </div>
+
+            {msg && <p className="auth-err" role="alert">{msg}</p>}
+
+            <button type="submit" className="btn btn-primary w-full auth-submit" disabled={loading}>
+              {loading ? 'Signing in…' : 'Sign in'}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            Don't have an account? <Link to="/register">Create one free</Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

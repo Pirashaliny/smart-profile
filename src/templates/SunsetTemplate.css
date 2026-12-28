@@ -1,0 +1,34 @@
+.sunset-tpl { width:100%; max-width:520px; margin:0 auto; background:#fff; font-family:'Manrope',sans-serif; color:#1a1a2e; border-radius:22px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.18); }
+.sunset-hero { position:relative; padding:36px 24px 32px; overflow:hidden; }
+.sunset-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.35)); pointer-events:none; }
+.sunset-hero-content { position:relative; z-index:1; display:flex; align-items:flex-end; gap:16px; }
+.sunset-avatar { width:80px; height:80px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.8); flex-shrink:0; }
+.sunset-avatar-ph { display:flex; align-items:center; justify-content:center; font-size:36px; background:rgba(255,255,255,.2); }
+.sunset-hero-text { color:#fff; }
+.sunset-greeting { font:500 13px 'Manrope',sans-serif; opacity:.8; }
+.sunset-name { font:800 26px 'Manrope',sans-serif; letter-spacing:-.025em; margin:0 0 2px; line-height:1.1; }
+.sunset-role { font:600 13px 'Manrope',sans-serif; opacity:.85; margin:0 0 2px; }
+.sunset-company { font:500 11px 'Manrope',sans-serif; opacity:.65; margin:0; }
+.sunset-logo { position:absolute; top:16px; right:20px; max-height:28px; max-width:70px; object-fit:contain; filter:brightness(0) invert(1); opacity:.7; }
+.sunset-body { padding:20px 24px; display:flex; flex-direction:column; gap:18px; }
+.sunset-section-title { font:700 10px 'Manrope',sans-serif; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; }
+.sunset-about-block p { font:400 14px/1.7 'Manrope',sans-serif; color:#555; }
+.sunset-cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+.sunset-save { padding:10px 20px; border-radius:999px; border:none; color:#fff; font:700 13px 'Manrope',sans-serif; cursor:pointer; transition:opacity .14s; }
+.sunset-save:hover { opacity:.85; }
+.sunset-quick-link { padding:9px 16px; border-radius:999px; border:1.5px solid; font:600 12px 'Manrope',sans-serif; background:transparent; text-decoration:none; transition:all .14s; }
+.sunset-quick-link:hover { background:#f5f0ea; }
+.sunset-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.sunset-tag { padding:5px 12px; border-radius:999px; border:1px solid; font:600 12px 'Manrope',sans-serif; color:#333; }
+.sunset-links-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.sunset-link-card { padding:12px 14px; border-radius:10px; border:1px solid #eee; border-top:3px solid; background:#fafafa; font:600 12px 'Manrope',sans-serif; color:#333; text-decoration:none; text-align:center; transition:box-shadow .14s; }
+.sunset-link-card:hover { box-shadow:0 4px 16px rgba(0,0,0,.08); }
+.sunset-proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.sunset-proj { border-radius:12px; overflow:hidden; border:1px solid #eee; background:#fafafa; }
+.sunset-proj img { width:100%; height:80px; object-fit:cover; }
+.sunset-proj-body { padding:10px 12px; display:flex; flex-direction:column; gap:3px; }
+.sunset-proj-body a,.sunset-proj-body span { font:600 12px 'Manrope',sans-serif; color:#111; text-decoration:none; }
+.sunset-proj-body small { font:500 10px 'Manrope',sans-serif; color:#888; text-transform:uppercase; }
+.sunset-footer { padding:14px 24px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid; }
+.sunset-footer span { font:700 13px 'Manrope',sans-serif; color:#444; }
+.sunset-hire { padding:8px 18px; border-radius:8px; color:#fff; font:700 12px 'Manrope',sans-serif; text-decoration:none; }

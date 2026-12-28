@@ -1,0 +1,116 @@
+.neon-tpl {
+  width: 100%; max-width: 540px; margin: 0 auto;
+  background: #050810;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  color: #c8d4ff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(56,213,255,0.2);
+  box-shadow: 0 0 60px rgba(56,213,255,0.08), 0 24px 60px rgba(0,0,0,0.7);
+  position: relative;
+}
+.neon-scanlines {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+}
+.neon-grid-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(56,213,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,213,255,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.neon-topbar {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 20px;
+  background: rgba(56,213,255,0.05);
+  border-bottom: 1px solid rgba(56,213,255,0.15);
+  font-size: 10px; letter-spacing: 0.08em;
+}
+.neon-topbar-status { animation: blink 1.5s step-end infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.neon-hero {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 20px;
+  padding: 28px 24px;
+}
+.neon-avatar-frame {
+  width: 90px; height: 90px; border-radius: 4px;
+  border: 1px solid; flex-shrink: 0; overflow: hidden;
+  position: relative;
+}
+.neon-avatar-frame::before {
+  content: ''; position: absolute;
+  top: -1px; left: -1px; right: -1px; bottom: -1px;
+  border: 1px solid; border-color: inherit;
+  transform: translate(4px, 4px); pointer-events: none;
+}
+.neon-avatar { width: 100%; height: 100%; object-fit: cover; }
+.neon-avatar-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+
+.neon-label { font-size: 9px; letter-spacing: 0.15em; margin-bottom: 4px; opacity: 0.7; }
+.neon-name { font: 700 22px 'Manrope', sans-serif; color: #fff; letter-spacing: -0.01em; margin: 0 0 4px; }
+.neon-position { font-size: 13px; letter-spacing: 0.04em; margin: 0 0 2px; }
+.neon-company { font-size: 11px; color: rgba(163,169,204,0.6); margin: 0; }
+
+.neon-hr { height: 1px; margin: 0 24px; }
+
+.neon-block-label {
+  font-size: 10px; letter-spacing: 0.08em;
+  margin-bottom: 10px; opacity: 0.7;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+.neon-about-block, .neon-links-section, .neon-skills-section, .neon-projects-section {
+  position: relative; z-index: 2;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+.neon-about { font: 400 13px/1.7 'Manrope', sans-serif; color: rgba(200,206,238,0.75); }
+
+.neon-save-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 4px; border: 1px solid;
+  background: transparent; font: 700 11px 'Courier New', monospace;
+  cursor: pointer; transition: all 0.14s; letter-spacing: 0.06em;
+  margin-bottom: 14px; width: 100%;
+}
+.neon-save-btn:hover { background: rgba(56,213,255,0.08); }
+
+.neon-links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.neon-link-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: 4px;
+  border: 1px solid; background: rgba(255,255,255,0.025);
+  font: 600 11px 'Manrope', sans-serif; color: rgba(200,206,238,0.8);
+  text-decoration: none; transition: background 0.14s;
+}
+.neon-link-item:hover { background: rgba(255,255,255,0.055); }
+.neon-link-label { flex: 1; font-size: 11px; }
+.neon-link-arr { font-size: 12px; opacity: 0.7; }
+
+.neon-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.neon-skill-tag {
+  padding: 4px 10px; border-radius: 2px; border: 1px solid;
+  font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 0.06em;
+}
+
+.neon-proj-list { display: flex; flex-direction: column; gap: 8px; }
+.neon-proj-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-left: 2px solid;
+  background: rgba(255,255,255,0.025);
+  border-radius: 0 8px 8px 0;
+}
+.neon-proj-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+.neon-proj-info { display: flex; flex-direction: column; gap: 2px; }
+.neon-proj-name { font: 600 12px 'Manrope', sans-serif; }
+.neon-proj-cat { font: 600 10px monospace; opacity: 0.8; }
+.neon-proj-link { font: 700 10px monospace; text-decoration: none; letter-spacing: 0.06em; }
+
+.neon-footer {
+  position: relative; z-index: 2;
+  padding: 12px 24px; border-top: 1px solid;
+  font: 400 10px monospace; letter-spacing: 0.06em;
+}

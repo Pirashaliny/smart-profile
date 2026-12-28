@@ -1,0 +1,47 @@
+.grid-tpl{width:100%;max-width:540px;margin:0 auto;background:#f5f4f1;font-family:'Manrope',sans-serif;color:#1a1a2e;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.grid-topbar{height:5px}
+.grid-bento{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-card{background:#fff;border-radius:14px;padding:16px;border:1px solid #e8e4dc;overflow:hidden}
+.grid-card-label{font:700 9px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+
+.grid-identity{grid-column:span 2;display:flex;align-items:center;gap:14px}
+.grid-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #eee}
+.grid-avatar-ph{display:flex;align-items:center;justify-content:center;font-size:28px;width:72px;height:72px;border-radius:50%;flex-shrink:0}
+.grid-identity-text{flex:1;min-width:0}
+.grid-name{font:800 20px 'Manrope',sans-serif;letter-spacing:-.02em;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid-role{font:600 12px 'Manrope',sans-serif;margin:0 0 2px}
+.grid-company{font:500 11px 'Manrope',sans-serif;color:#888;margin:0}
+.grid-logo{max-height:18px;max-width:60px;object-fit:contain;opacity:.6;margin-top:4px}
+
+.grid-about{grid-column:span 2}
+.grid-about p{font:400 13px/1.65 'Manrope',sans-serif;color:#555;margin:0}
+
+.grid-save{display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;padding:0}
+.grid-save-btn{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:transparent;color:#fff;font:700 13px 'Manrope',sans-serif;cursor:pointer;width:100%;height:100%;padding:16px;justify-content:center}
+.grid-save-icon{font-size:24px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+.grid-skills{grid-column:span 1}
+.grid-skill-cloud{display:flex;flex-wrap:wrap;gap:5px}
+.grid-skill-tag{padding:3px 9px;border-radius:999px;border:1px solid;font:600 11px 'Manrope',sans-serif;transition:transform .14s;cursor:default}
+.grid-skill-tag:hover{transform:scale(1.05)}
+
+.grid-link-card{display:flex;align-items:center;justify-content:space-between;border-top:3px solid;text-decoration:none;transition:box-shadow .14s;padding:12px 14px}
+.grid-link-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.grid-link-name{font:600 12px 'Manrope',sans-serif;color:#333}
+.grid-link-arr{font:700 14px 'Manrope',sans-serif}
+
+.grid-services{grid-column:span 2}
+.grid-services-list{display:flex;flex-direction:column;gap:5px}
+.grid-service-item{font:600 12px 'Manrope',sans-serif;display:flex;align-items:center;gap:6px}
+.grid-svc-bullet{font-size:8px;opacity:.7}
+
+.grid-proj-card{padding:0;overflow:hidden}
+.grid-proj-img{width:100%;height:70px;object-fit:cover}
+.grid-proj-body{padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.grid-proj-name{font:700 11px 'Manrope',sans-serif;text-decoration:none;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid-proj-cat{font:500 9px 'Manrope',sans-serif;color:#888;text-transform:uppercase;letter-spacing:.05em}
+
+.grid-footer{padding:14px 16px;display:flex;align-items:center;gap:10px;border-top:1px solid;background:#faf8f4}
+.grid-footer-mark{width:30px;height:30px;border-radius:8px;color:#fff;font:800 12px 'Manrope',sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.grid-footer-name{font:700 13px 'Manrope',sans-serif;color:#444;flex:1}
+.grid-hire{padding:8px 16px;border-radius:8px;color:#fff;font:700 11px 'Manrope',sans-serif;text-decoration:none}

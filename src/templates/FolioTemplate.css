@@ -1,0 +1,687 @@
+/* =============================================
+   FOLIO TEMPLATE
+   Full-page editorial portfolio
+   Inspired by modern portfolio design style:
+   cream/off-white bg · bold title · cutout photo
+   dark contact+skills panel · project grid · footer
+   ============================================= */
+
+.folio-tpl {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background: #f5f2ec;
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: #1a1a2a;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.folio-hero {
+  background: #f5f2ec;
+  padding: 24px 24px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top meta row (like "ASSIGNMENT | PORTFOLIO DESIGN") */
+.folio-meta-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.folio-meta-box {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 14px;
+  border: 1px solid #d8d4cc;
+  border-left: none;
+  font-family: 'Manrope', sans-serif;
+  min-width: 110px;
+}
+.folio-meta-box:first-child { border-left: 1px solid #d8d4cc; }
+
+.folio-meta-label {
+  font: 600 8px 'Manrope', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.folio-meta-val {
+  font: 700 11px 'Manrope', sans-serif;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hero body: left text + right photo */
+.folio-hero-body {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 0;
+  align-items: flex-end;
+  min-height: 280px;
+}
+
+/* ── Left text ── */
+.folio-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Italic script name */
+.folio-script-name {
+  font: 700 18px Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  color: var(--fa, #38d5ff);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+/* Big bold title */
+.folio-big-title {
+  font: 900 42px/1.0 'Manrope', sans-serif;
+  letter-spacing: -0.04em;
+  color: #0f1420;
+  margin: 0;
+  word-break: break-word;
+}
+
+.folio-title-accent {
+  /* color set inline from theme */
+  display: inline;
+}
+
+/* Tagline */
+.folio-tagline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12px 'Manrope', sans-serif;
+  color: #666;
+  font-style: italic;
+}
+
+.folio-tagline-dash {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.folio-heart { font-style: normal; font-size: 14px; }
+
+/* About block */
+.folio-about-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.folio-about-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font: 700 13px 'Manrope', sans-serif;
+  width: fit-content;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.folio-about-text {
+  font: 400 13px/1.7 'Manrope', sans-serif;
+  color: #444;
+  max-width: 260px;
+}
+
+.folio-about-text strong { font-weight: 700; color: #111; }
+
+/* ── Right photo column ── */
+.folio-hero-right {
+  position: relative;
+  align-self: flex-end;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Deco dashes (top right corner marks) */
+.folio-deco-dashes {
+  position: absolute;
+  top: -16px;
+  left: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+.folio-deco-dashes span {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* Big colour circle behind photo */
+.folio-photo-circle {
+  width: 190px;
+  height: 220px;
+  border-radius: 100px 100px 0 0;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.folio-photo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 185px;
+  height: 230px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.folio-photo-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.folio-photo-ph svg { width: 100%; height: 100%; }
+
+/* Company logo badge over photo */
+.folio-logo-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+.folio-logo-badge img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* ══════════════════════════════
+   CONTACT + SKILLS DARK PANEL
+══════════════════════════════ */
+.folio-contact-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  color: #f0f2ff;
+}
+
+.folio-contact-col,
+.folio-skills-col {
+  padding: 24px 20px;
+}
+
+.folio-contact-col {
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+
+.folio-panel-title {
+  font: 700 11px 'Manrope', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Contact list */
+.folio-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.folio-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.folio-cicon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.folio-contact-item a {
+  font: 500 12px 'Manrope', sans-serif;
+  color: rgba(240,242,255,0.8);
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.14s;
+}
+.folio-contact-item a:hover { color: #fff; }
+
+/* Save contact button */
+.folio-save-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: none;
+  font: 700 13px 'Manrope', sans-serif;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.14s, transform 0.14s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.folio-save-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* Skills grid */
+.folio-skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.folio-skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.07);
+  font: 600 10px 'Manrope', sans-serif;
+  color: rgba(240,242,255,0.75);
+  text-align: center;
+  transition: background 0.14s;
+}
+.folio-skill-card:hover { background: rgba(255,255,255,0.08); }
+
+.folio-skill-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 11px 'Manrope', sans-serif;
+}
+
+/* ══════════════════════════════
+   SERVICES STRIP
+══════════════════════════════ */
+.folio-services-strip {
+  padding: 18px 24px;
+  background: #edeae3;
+  border-top: 1px solid #ddd9d0;
+}
+
+.folio-strip-title {
+  font: 700 10px 'Manrope', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.folio-services-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.folio-service-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid;
+  font: 600 12px 'Manrope', sans-serif;
+  transition: opacity 0.14s;
+}
+.folio-service-pill:hover { opacity: 0.75; }
+
+/* ══════════════════════════════
+   PROJECTS SECTION
+══════════════════════════════ */
+.folio-projects-section {
+  padding: 24px 24px 20px;
+  background: #f5f2ec;
+}
+
+.folio-projects-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.folio-projects-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.folio-proj-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.folio-projects-title {
+  font: 800 18px 'Manrope', sans-serif;
+  color: #0f1420;
+  white-space: nowrap;
+}
+
+.folio-proj-dotline {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  opacity: 0.4;
+}
+
+.folio-proj-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.folio-view-all-btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  font: 700 12px 'Manrope', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.14s, transform 0.14s;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.folio-view-all-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* Projects grid: 2 columns */
+.folio-proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.folio-proj-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4e0d8;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.folio-proj-card:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+  transform: translateY(-3px);
+}
+
+.folio-proj-img-wrap {
+  position: relative;
+  height: 90px;
+  overflow: hidden;
+  background: #f0ede6;
+}
+
+.folio-proj-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+.folio-proj-card:hover .folio-proj-img-wrap img { transform: scale(1.04); }
+
+.folio-proj-img-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+/* Category badge on image */
+.folio-proj-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 700 9px 'Manrope', sans-serif;
+  color: #fff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Project info row */
+.folio-proj-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+.folio-proj-info-left { flex: 1; min-width: 0; }
+
+.folio-proj-name {
+  font: 700 12px 'Manrope', sans-serif;
+  color: #0f1420;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 1px;
+}
+
+.folio-proj-cat {
+  font: 500 10px 'Manrope', sans-serif;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folio-proj-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.14s;
+}
+.folio-proj-arrow:hover { background: rgba(0,0,0,0.05); }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+.folio-footer {
+  color: #f0f2ff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Brand row */
+.folio-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.folio-footer-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  color: #fff;
+  font: 800 16px 'Manrope', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.folio-footer-name {
+  font: 700 15px 'Manrope', sans-serif;
+  color: #f0f2ff;
+  margin-bottom: 2px;
+}
+
+.folio-footer-role {
+  font: 500 12px 'Manrope', sans-serif;
+}
+
+/* Social icons */
+.folio-social-row {
+  display: flex;
+  gap: 8px;
+}
+
+.folio-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.14s, transform 0.14s;
+  font-size: 14px;
+}
+.folio-social-btn:hover { opacity: 0.75; transform: translateY(-1px); }
+
+/* Footer columns */
+.folio-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.folio-footer-col h4 {
+  font: 700 10px 'Manrope', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(163,169,204,0.6);
+  margin-bottom: 10px;
+}
+
+.folio-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.folio-footer-col ul li {
+  font: 400 12px 'Manrope', sans-serif;
+  color: rgba(240,242,255,0.65);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.folio-footer-col ul li::before {
+  content: '•';
+  color: var(--fa, #38d5ff);
+  font-size: 8px;
+}
+
+/* CTA col */
+.folio-footer-cta p {
+  font: 400 12px/1.6 'Manrope', sans-serif;
+  color: rgba(240,242,255,0.6);
+  margin-bottom: 10px;
+}
+
+.folio-hire-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font: 700 12px 'Manrope', sans-serif;
+  text-decoration: none;
+  transition: opacity 0.14s, transform 0.14s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+.folio-hire-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* Footer bottom */
+.folio-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  font: 400 11px 'Manrope', sans-serif;
+  color: rgba(163,169,204,0.5);
+}
+
+.folio-footer-heart { font-size: 13px; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 480px) {
+  .folio-big-title { font-size: 32px; }
+  .folio-hero-body { grid-template-columns: 1fr 160px; }
+  .folio-photo-circle { width: 155px; height: 185px; }
+  .folio-photo { width: 150px; height: 190px; }
+  .folio-contact-skills { grid-template-columns: 1fr; }
+  .folio-contact-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .folio-proj-grid { grid-template-columns: 1fr 1fr; }
+  .folio-footer-cols { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 360px) {
+  .folio-hero-body { grid-template-columns: 1fr; }
+  .folio-hero-right { justify-content: center; }
+  .folio-photo-circle { height: 180px; }
+  .folio-proj-grid { grid-template-columns: 1fr; }
+  .folio-footer-cols { grid-template-columns: 1fr; }
+}

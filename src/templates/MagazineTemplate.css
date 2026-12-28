@@ -1,0 +1,54 @@
+.mag-tpl{width:100%;max-width:520px;margin:0 auto;background:#fff;font-family:'Manrope',sans-serif;color:#1a1a2e;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.mag-topbar{padding:7px 20px;display:flex;align-items:center;justify-content:space-between}
+.mag-vol{font:800 10px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.mag-issue{font:400 10px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.mag-year{font:400 10px 'Manrope',sans-serif;color:rgba(255,255,255,.4)}
+.mag-cover{position:relative;height:280px;overflow:hidden}
+.mag-cover-photo-wrap{position:absolute;inset:0}
+.mag-cover-photo{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mag-cover-ph{width:100%;height:100%;display:block}
+.mag-cover-gradient{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.1) 0%, rgba(0,0,0,.75) 100%)}
+.mag-cover-text{position:absolute;bottom:20px;left:20px;z-index:1;display:flex;flex-direction:column;gap:5px}
+.mag-cover-label{display:inline-block;padding:3px 10px;font:700 9px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.mag-cover-name{font:900 32px 'Manrope',sans-serif;letter-spacing:-.025em;color:#fff;margin:0;line-height:1.0}
+.mag-cover-role{font:600 13px 'Manrope',sans-serif;margin:0;letter-spacing:.02em}
+.mag-cover-logo-wrap{position:absolute;top:16px;right:16px;z-index:1;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mag-cover-logo-wrap img{max-width:34px;max-height:34px;object-fit:contain}
+
+.mag-body{padding:0 20px 20px;display:flex;flex-direction:column;gap:18px}
+.mag-about-section{padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.mag-about-rule{height:3px;width:40px;border-radius:2px}
+.mag-about{font:400 14px/1.75 'Manrope',sans-serif;color:#444;margin:0;font-variant-numeric:oldstyle-nums;text-align:justify}
+.mag-dropcap{float:left;font:900 52px Georgia,serif;line-height:.8;margin:4px 6px 0 0;padding:4px 2px 0}
+
+.mag-two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:4px;border-top:1px solid #f0ede8}
+.mag-col{display:flex;flex-direction:column;gap:10px}
+.mag-col-heading{font:700 10px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding-bottom:7px;border-bottom:2px solid;margin-bottom:2px}
+.mag-contact-list{display:flex;flex-direction:column;gap:7px}
+.mag-contact-line{display:flex;align-items:center;gap:8px;font:500 12px 'Manrope',sans-serif;color:#444;text-decoration:none;transition:color .14s;padding:3px 0;border-bottom:1px solid #f5f2ee}
+.mag-contact-line:last-child{border-bottom:none}
+.mag-contact-line:hover{color:#111}
+.mag-contact-rule{width:14px;height:2px;border-radius:1px;flex-shrink:0}
+.mag-save-btn{padding:9px 16px;border-radius:6px;border:none;font:700 12px 'Manrope',sans-serif;cursor:pointer;transition:opacity .14s;width:fit-content}
+.mag-save-btn:hover{opacity:.85}
+.mag-tags{display:flex;flex-wrap:wrap;gap:6px}
+.mag-tag{padding:4px 10px;border-radius:999px;border:1px solid;font:600 11px 'Manrope',sans-serif;color:#333}
+
+.mag-projects{border-top:1px solid #f0ede8;padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.mag-projects-heading{font:800 10px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#333;border-bottom:2px solid;padding-bottom:8px;display:flex;align-items:center;gap:8px}
+.mag-proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mag-proj-card{border-radius:10px;overflow:hidden;border:1px solid #e8e4dc;background:#faf8f4}
+.mag-proj-featured{grid-column:span 2;display:flex;gap:0}
+.mag-proj-featured img{width:50%;height:100%;object-fit:cover;min-height:90px;flex-shrink:0}
+.mag-proj-card img{width:100%;height:70px;object-fit:cover}
+.mag-proj-body{padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.mag-proj-featured .mag-proj-body{justify-content:center}
+.mag-proj-num{font:800 11px 'Manrope',sans-serif;opacity:.7}
+.mag-proj-name{font:700 12px 'Manrope',sans-serif;text-decoration:none;color:#111!important;display:block}
+.mag-proj-card small{font:500 10px 'Manrope',sans-serif;color:#888;text-transform:uppercase;letter-spacing:.05em}
+
+.mag-footer{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mag-hire-btn{padding:9px 18px;border-radius:6px;font:700 12px 'Manrope',sans-serif;text-decoration:none;transition:opacity .14s}
+.mag-hire-btn:hover{opacity:.85}
+
+@media(max-width:440px){.mag-two-col{grid-template-columns:1fr}.mag-proj-featured{grid-column:span 1;flex-direction:column}.mag-proj-featured img{width:100%;height:80px}}
