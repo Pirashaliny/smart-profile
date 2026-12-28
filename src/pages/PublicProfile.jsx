@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { db } from '../supabase';
 import ProfileTemplate from '../templates/index';
 import './PublicProfile.css';
 
+const RESERVED = ['login','register','dashboard','contact','admin','reset-password','forgot-password'];
+
 export default function PublicProfile() {
   const { username } = useParams();
   const [p, setP] = useState(undefined);
+
+  if (RESERVED.includes(username)) return <Navigate to="/" replace />;
 
   useEffect(() => {
     db.from('portfolios')
