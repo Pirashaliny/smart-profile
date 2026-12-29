@@ -96,3 +96,16 @@
 @media (max-width: 480px) {
   .auth-card { padding: 32px 24px; }
 }
+
+/* ── Email not confirmed ── */
+.auth-not-confirmed {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255,209,102,0.08);
+  border: 1px solid rgba(255,209,102,0.25);
+  color: #ffd166;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

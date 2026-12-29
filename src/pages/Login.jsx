@@ -10,6 +10,8 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [msg, setMsg] = useState('');
   const [loading, setLoading] = useState(false);
+  const [resent, setResent] = useState(false);
+  const [notConfirmed, setNotConfirmed] = useState(false);
 
   function set(k, v) { setFields(f => ({ ...f, [k]: v })); setErrors(e => ({ ...e, [k]: '' })); }
 
@@ -27,10 +29,24 @@ export default function Login() {
     if (!validate()) return;
     setLoading(true);
     setMsg('');
+    setNotConfirmed(false);
     const { error } = await db.auth.signInWithPassword({ email: fields.email, password: fields.password });
     setLoading(false);
-    if (error) return setMsg(error.message);
+    if (error) {
+      if (error.message?.toLowerCase().includes('email not confirmed')) {
+        setNotConfirmed(true);
+      } else {
+        setMsg(error.message);
+      }
+      return;
+    }
     navigate('/dashboard');
+  }
+
+  async function resendVerification() {
+    setResent(false);
+    await db.auth.resend({ type: 'signup', email: fields.email });
+    setResent(true);
   }
 
   return (
@@ -73,6 +89,15 @@ export default function Login() {
             </div>
 
             {msg && <p className="auth-err" role="alert">{msg}</p>}
+
+            {notConfirmed && (
+              <div className="auth-not-confirmed">
+                <p>📧 Your email is not verified yet.</p>
+                <button type="button" className="btn btn-sm" onClick={resendVerification}>
+                  {resent ? '✓ Email sent!' : 'Resend verification email'}
+                </button>
+              </div>
+            )}
 
             <button type="submit" className="btn btn-primary w-full auth-submit" disabled={loading}>
               {loading ? 'Signing in…' : 'Sign in'}

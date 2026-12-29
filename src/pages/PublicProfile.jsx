@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { db } from '../supabase';
 import ProfileTemplate from '../templates/index';
@@ -9,6 +9,7 @@ const RESERVED = ['login','register','dashboard','contact','admin','reset-passwo
 export default function PublicProfile() {
   const { username } = useParams();
   const [p, setP] = useState(undefined);
+  const counted = useRef('');
 
   if (RESERVED.includes(username)) return <Navigate to="/" replace />;
 
@@ -18,7 +19,14 @@ export default function PublicProfile() {
       .eq('username', username)
       .eq('published', true)
       .maybeSingle()
-      .then(({ data }) => setP(data));
+      .then(({ data }) => {
+        setP(data);
+        // Increment view count once per username per mount
+        if (data && counted.current !== username) {
+          counted.current = username;
+          db.rpc('increment_views', { u: username }).catch(() => {});
+        }
+      });
   }, [username]);
 
   if (p === undefined) {

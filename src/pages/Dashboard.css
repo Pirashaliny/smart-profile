@@ -370,3 +370,29 @@
   .ds-proj-card { flex-direction: column; }
   .ds-proj-side { flex-direction: row; flex-wrap: wrap; }
 }
+
+/* ── Views count ── */
+.ds-views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-top: 2px;
+}
+
+/* ── Username availability ── */
+.ds-name-check {
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+.ds-free    { color: #4eff91; }
+.ds-taken   { color: #ff8080; }
+.ds-checking{ color: var(--muted); }
+
+/* ── Success input border ── */
+input.success {
+  border-color: rgba(78,255,145,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(78,255,145,0.08) !important;
+}

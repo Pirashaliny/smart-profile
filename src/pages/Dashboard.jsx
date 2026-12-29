@@ -5,6 +5,7 @@ import { db, appUrl } from '../supabase';
 import ProfileTemplate, { TEMPLATES, THEMES } from '../templates/index';
 import { readCV } from '../cv';
 import Nav from '../components/Nav';
+import { FaEye, FaCopy, FaDownload, FaCheck } from 'react-icons/fa';
 import './Dashboard.css';
 
 const FIELDS = [
@@ -48,6 +49,9 @@ export default function Dashboard() {
   const [qr, setQr]         = useState('');
   const [saving, setSaving] = useState(false);
   const [cvBusy, setCvBusy] = useState(false);
+  const [nameCheck, setNameCheck] = useState({ status: 'idle' }); // idle|checking|free|taken|invalid
+  const [copied, setCopied]       = useState(false);
+  const nameCheckTimer = useRef(null);
 
   /* ── Load profile ── */
   useEffect(() => {
@@ -60,9 +64,54 @@ export default function Dashboard() {
     });
   }, []);
 
+  /* ── Auto generate QR when profile is published ── */
+  useEffect(() => {
+    if (!p?.username || !p?.published) { setQr(''); return; }
+    QRCode.toDataURL(appUrl(p.username), { width: 200, color: { dark: '#0d1024', light: '#f4f6ff' } })
+      .then(url => setQr(url));
+  }, [p?.username, p?.published]);
+
   function flash(text, type = 'ok') {
     setMsg({ text, type });
     if (type === 'ok') setTimeout(() => setMsg({ text: '', type: '' }), 5000);
+  }
+
+  /* ── Username availability check (debounced) ── */
+  function handleUsernameChange(val) {
+    const clean = val.toLowerCase().replace(/[^a-z0-9-]/g, '');
+    setMeta('username', clean);
+    setErrors(prev => ({ ...prev, username: '' }));
+    clearTimeout(nameCheckTimer.current);
+    if (!clean || !/^[a-z0-9-]{3,30}$/.test(clean)) {
+      setNameCheck({ status: clean.length >= 3 ? 'invalid' : 'idle' });
+      return;
+    }
+    setNameCheck({ status: 'checking' });
+    nameCheckTimer.current = setTimeout(async () => {
+      const { data } = await db.from('portfolios')
+        .select('id').eq('username', clean).maybeSingle();
+      const taken = data && data.id !== p?.id;
+      setNameCheck({ status: taken ? 'taken' : 'free' });
+    }, 450);
+  }
+
+  /* ── Copy profile link ── */
+  function copyLink() {
+    if (!p?.username) return;
+    navigator.clipboard.writeText(appUrl(p.username));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  /* ── Download QR ── */
+  function downloadQr() {
+    if (!qr) return;
+    const a = document.createElement('a');
+    a.href = qr;
+    a.download = `${p.username || 'profile'}-qr.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 
   /* setters */
@@ -187,6 +236,11 @@ export default function Dashboard() {
                   {p.username ? `/${p.username}` : 'No link set'}
                   {p.published && <span className="ds-live-dot" title="Live"/>}
                 </p>
+                {p.published && p.username && (
+                  <p className="ds-views">
+                    <FaEye size={11}/> {p.views ?? 0} views
+                  </p>
+                )}
               </div>
             </div>
 
@@ -215,10 +269,15 @@ export default function Dashboard() {
                 {p.published ? 'Unpublish' : 'Save draft'}
               </button>
               {p.published && p.username && (
-                <a href={profileUrl} target="_blank" rel="noopener noreferrer"
-                  className="btn btn-ghost" style={{width:'100%',textAlign:'center'}}>
-                  View profile →
-                </a>
+                <>
+                  <a href={appUrl(p.username)} target="_blank" rel="noopener noreferrer"
+                    className="btn btn-ghost" style={{width:'100%',textAlign:'center'}}>
+                    View profile →
+                  </a>
+                  <button className="btn btn-ghost" style={{width:'100%'}} onClick={copyLink}>
+                    {copied ? <><FaCheck size={12}/> Copied!</> : <><FaCopy size={12}/> Copy link</>}
+                  </button>
+                </>
               )}
             </div>
 
@@ -231,7 +290,10 @@ export default function Dashboard() {
             {qr && p.published && (
               <div className="ds-qr-block">
                 <img src={qr} alt="QR" width="150" height="150"/>
-                <a href={`https://wa.me/?text=${encodeURIComponent('My profile: '+profileUrl)}`}
+                <button className="btn btn-sm" style={{width:'100%'}} onClick={downloadQr}>
+                  <FaDownload size={11}/> Download QR
+                </button>
+                <a href={`https://wa.me/?text=${encodeURIComponent('My profile: '+appUrl(p.username))}`}
                   target="_blank" rel="noopener noreferrer" className="btn btn-sm" style={{width:'100%',textAlign:'center'}}>
                   Share on WhatsApp
                 </a>
@@ -273,8 +335,13 @@ export default function Dashboard() {
                   <label className="ds-label">Your link name <span className="ds-req">*</span></label>
                   <input type="text" placeholder="yourname"
                     value={p.username}
-                    onChange={e => setMeta('username', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,''))}
-                    className={errors.username ? 'error' : ''}/>
+                    onChange={e => handleUsernameChange(e.target.value)}
+                    className={errors.username || nameCheck.status === 'taken' ? 'error' : nameCheck.status === 'free' ? 'success' : ''}/>
+                  {/* Availability indicator */}
+                  {nameCheck.status === 'checking' && <span className="ds-name-check ds-checking">⏳ Checking…</span>}
+                  {nameCheck.status === 'free'     && <span className="ds-name-check ds-free">✓ Available</span>}
+                  {nameCheck.status === 'taken'    && <span className="ds-name-check ds-taken">✗ Already taken</span>}
+                  {nameCheck.status === 'invalid'  && <span className="ds-name-check ds-taken">✗ 3–30 chars, letters/numbers/dashes only</span>}
                   {errors.username && <span className="ds-err">{errors.username}</span>}
                 </div>
 
