@@ -31,7 +31,7 @@
   z-index: 1;
   max-width: 1160px;
   margin: 0 auto;
-  padding: 130px 24px 60px;
+  padding: 150px 24px 60px;
 }
 
 /* ── Layout grid ── */
@@ -47,7 +47,7 @@
 ════════════════════════════════ */
 .dash-sidebar {
   position: sticky;
-  top: 120px;
+  top: 140px;
   padding: 22px;
   display: flex;
   flex-direction: column;
