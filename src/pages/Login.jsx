@@ -57,8 +57,7 @@ export default function Login() {
       <div className="auth-center">
         <div className="auth-card glass">
           <div className="auth-logo">
-            <div className="logo-mark">S</div>
-            <span className="logo-text">Smart Profile</span>
+            <img src="smartfolio-logo.png" alt="SmartFolio" className="auth-brand-logo"/>
           </div>
           <h1 className="auth-title">Welcome back</h1>
           <p className="auth-sub">Sign in to your account</p>

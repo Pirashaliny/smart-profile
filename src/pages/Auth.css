@@ -26,6 +26,16 @@
 
 .auth-logo {
   display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.auth-brand-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;

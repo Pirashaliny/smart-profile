@@ -71,8 +71,7 @@ export default function Register() {
       <div className="auth-center">
         <div className="auth-card glass">
           <div className="auth-logo">
-            <div className="logo-mark">S</div>
-            <span className="logo-text">Smart Profile</span>
+            <img src="smartfolio-logo.png" alt="SmartFolio" className="auth-brand-logo"/>
           </div>
           <h1 className="auth-title">Create your profile</h1>
           <p className="auth-sub">Free to start, no credit card needed</p>
