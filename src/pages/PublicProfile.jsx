@@ -56,12 +56,11 @@ export default function PublicProfile() {
       <div className="grid-dots"  aria-hidden="true"/>
       <div className="pub-inner">
         <ProfileTemplate p={p}/>
-        {/* Report link */}
+        {/* Footer */}
         <div className="pub-footer">
           <span>Powered by </span>
           <Link to="/" className="pub-brand">
-            <span className="logo-mark" style={{ width: 20, height: 20, fontSize: 11, borderRadius: 5, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>S</span>
-            Smart Profile
+            <img src="smartfolio-logo.png" alt="SmartFolio" className="pub-brand-logo"/>
           </Link>
         </div>
       </div>

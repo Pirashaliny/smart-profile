@@ -86,7 +86,7 @@
   font: 800 16px 'Manrope', sans-serif; color: #fff;
   box-shadow: 0 4px 12px rgba(56,213,255,.35);
 }
-.ci-badge-logo { width: 36px; height: 36px; object-fit: cover; border-radius: 8px; }
+.ci-badge-logo { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
 .ci-topbar-name { font: 700 16px 'Manrope', sans-serif; color: #1a2a4a; }
 
 .ci-avatar-wrap { position: relative; width: 96px; height: 96px; }

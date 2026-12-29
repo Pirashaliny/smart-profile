@@ -81,3 +81,12 @@
   flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(56,213,255,0.35);
 }
+
+.pub-brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+.pub-brand:hover .pub-brand-logo { opacity: 1; }
