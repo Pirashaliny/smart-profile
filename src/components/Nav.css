@@ -57,3 +57,10 @@
 @media (max-width: 480px) {
   .logo-text { display: none; }
 }
+
+.nav-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}

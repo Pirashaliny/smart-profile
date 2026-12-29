@@ -301,7 +301,9 @@ export default function Home() {
               {/* Brand column */}
               <div className="footer-brand-col">
                 <div className="footer-logo">
-                  <div className="logo-mark">S</div>
+                  <div className="logo-mark">
+                    <img src="smart-logo.png" alt="Smart Profile" className="nav-logo-img"/>
+                  </div>
                   <span className="logo-text">Smart Profile</span>
                 </div>
                 <p className="footer-brand-desc">
