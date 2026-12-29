@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaShieldAlt, FaEnvelope, FaLock } from 'react-icons/fa';
+import { FaShieldAlt, FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 import './AdminLogin.css';
 
 const ADMIN_EMAIL    = 'admin@smartprofile.com';
@@ -11,6 +11,7 @@ export default function AdminLogin() {
   const [fields, setFields]   = useState({ email: '', password: '' });
   const [error, setError]     = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPw, setShowPw]   = useState(false);
 
   function set(k, v) { setFields(f => ({ ...f, [k]: v })); setError(''); }
 
@@ -85,13 +86,16 @@ export default function AdminLogin() {
               <div className="adml-input-wrap">
                 <FaLock size={14} className="adml-input-icon"/>
                 <input
-                  type="password"
+                  type={showPw ? 'text' : 'password'}
                   placeholder="••••••••••"
                   value={fields.password}
                   onChange={e => set('password', e.target.value)}
                   autoComplete="off"
                   className="adml-input"
                 />
+                <button type="button" className="adml-eye" onClick={() => setShowPw(s => !s)} tabIndex={-1}>
+                  {showPw ? <FaEyeSlash size={14}/> : <FaEye size={14}/>}
+                </button>
               </div>
             </div>
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../supabase';
 import Nav from '../components/Nav';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import './Auth.css';
 
 export default function Login() {
@@ -12,6 +13,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [resent, setResent] = useState(false);
   const [notConfirmed, setNotConfirmed] = useState(false);
+  const [showPw, setShowPw] = useState(false);
 
   function set(k, v) { setFields(f => ({ ...f, [k]: v })); setErrors(e => ({ ...e, [k]: '' })); }
 
@@ -75,11 +77,16 @@ export default function Login() {
 
             <div className="field">
               <label htmlFor="password">Password</label>
-              <input
-                id="password" type="password" placeholder="••••••••"
-                value={fields.password} onChange={e => set('password', e.target.value)}
-                className={errors.password ? 'error' : ''} autoComplete="current-password"
-              />
+              <div className="pw-wrap">
+                <input
+                  id="password" type={showPw ? 'text' : 'password'} placeholder="••••••••"
+                  value={fields.password} onChange={e => set('password', e.target.value)}
+                  className={errors.password ? 'error' : ''} autoComplete="current-password"
+                />
+                <button type="button" className="pw-eye" onClick={() => setShowPw(s => !s)} tabIndex={-1}>
+                  {showPw ? <FaEyeSlash size={15}/> : <FaEye size={15}/>}
+                </button>
+              </div>
               {errors.password && <span className="err-msg">{errors.password}</span>}
             </div>
 

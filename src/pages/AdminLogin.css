@@ -228,3 +228,17 @@
   .adml-right { padding: 36px 28px; }
   .adml-card { max-width: 440px; }
 }
+
+/* ── Eye toggle ── */
+.adml-eye {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.3);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+.adml-eye:hover { color: rgba(255,255,255,0.7); }

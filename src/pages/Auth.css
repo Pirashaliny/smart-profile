@@ -119,3 +119,27 @@
   flex-direction: column;
   gap: 8px;
 }
+
+/* ── Password eye toggle ── */
+.pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.pw-wrap input {
+  width: 100%;
+  padding-right: 44px !important;
+}
+.pw-eye {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.pw-eye:hover { color: var(--text); }
