@@ -366,9 +366,13 @@
   .dash-container { padding: 120px 16px 40px; }
   .ds-fields-grid { grid-template-columns: 1fr; }
   .ds-uploads { grid-template-columns: 1fr; }
-  .ds-templates-grid { grid-template-columns: repeat(3, 1fr); }
+  .ds-templates-grid { grid-template-columns: repeat(2, 1fr); }
   .ds-proj-card { flex-direction: column; }
   .ds-proj-side { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .ds-templates-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-container { padding: 110px 12px 40px; }
 }
 
 /* ── Views count ── */

@@ -1,17 +1,23 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { db } from '../supabase';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp, FaBars, FaTimes } from 'react-icons/fa';
 import './Nav.css';
 
 const WA_NUMBER = '94789999786';
 const WA_MSG    = encodeURIComponent('Hi! I would like to know more about SmartFolio.');
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [user, setUser] = useState(null);
-  const [waPulse, setWaPulse] = useState(false);
-  const navigate = useNavigate();
+  const [scrolled, setScrolled]   = useState(false);
+  const [user, setUser]           = useState(null);
+  const [waPulse, setWaPulse]     = useState(false);
+  const [menuOpen, setMenuOpen]   = useState(false);
+  const menuRef = useRef(null);
+  const navigate  = useNavigate();
+  const location  = useLocation();
+
+  // Close menu on route change
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -34,6 +40,15 @@ export default function Nav() {
     return () => clearInterval(t);
   }, []);
 
+  // Close menu on outside click
+  useEffect(() => {
+    function handle(e) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false);
+    }
+    document.addEventListener('mousedown', handle);
+    return () => document.removeEventListener('mousedown', handle);
+  }, []);
+
   async function logout() {
     await db.auth.signOut();
     navigate('/');
@@ -42,12 +57,13 @@ export default function Nav() {
   return (
     <>
       <header className={`nav-host${scrolled ? ' nav-scrolled' : ''}`}>
-        <div className="nav-inner container">
+        <div className="nav-inner container" ref={menuRef}>
           <Link to="/" className="nav-logo">
             <img src="smartfolio-logo.png" alt="SmartFolio" className="nav-brand-logo"/>
           </Link>
 
-          <div className="nav-links">
+          {/* Desktop links */}
+          <div className="nav-links nav-links-desktop">
             <Link to="/" className="btn btn-ghost btn-sm">Home</Link>
             <Link to="/contact" className="btn btn-ghost btn-sm">Contact Us</Link>
             {user ? (
@@ -62,7 +78,35 @@ export default function Nav() {
               </>
             )}
           </div>
+
+          {/* Hamburger button (mobile) */}
+          <button
+            className="nav-hamburger"
+            onClick={() => setMenuOpen(o => !o)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <FaTimes size={20}/> : <FaBars size={20}/>}
+          </button>
         </div>
+
+        {/* Mobile dropdown menu */}
+        {menuOpen && (
+          <div className="nav-mobile-menu">
+            <Link to="/" className="nav-mobile-link">Home</Link>
+            <Link to="/contact" className="nav-mobile-link">Contact Us</Link>
+            {user ? (
+              <>
+                <Link to="/dashboard" className="nav-mobile-link">Dashboard</Link>
+                <button className="nav-mobile-link nav-mobile-btn" onClick={logout}>Logout</button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="nav-mobile-link">Login</Link>
+                <Link to="/register" className="nav-mobile-link nav-mobile-primary">Get started</Link>
+              </>
+            )}
+          </div>
+        )}
       </header>
 
       {/* Floating WhatsApp Button */}
