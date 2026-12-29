@@ -71,7 +71,9 @@ export default function Contact() {
               <div className="contact-company-card glass">
                 {/* Logo area */}
                 <div className="contact-logo-wrap">
-                  <div className="contact-logo-s">S</div>
+                  <div className="contact-logo-s">
+                    <img src="smart-logo.png" alt="Smart" className="contact-logo-img"/>
+                  </div>
                   <div className="contact-logo-text">
                     <span className="contact-logo-name">SMART</span>
                     <span className="contact-logo-pvt">[PVT] LTD</span>
