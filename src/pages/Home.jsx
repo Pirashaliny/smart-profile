@@ -309,15 +309,15 @@ export default function Home() {
                 </p>
                 {/* Social icons */}
                 <div className="footer-socials">
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
+                  <div className="footer-social-btn" aria-label="Instagram">
                     <FaInstagram size={15}/>
-                  </a>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="LinkedIn">
+                  </div>
+                  <div className="footer-social-btn" aria-label="LinkedIn">
                     <FaLinkedin size={15}/>
-                  </a>
-                  <a href="https://wa.me" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="WhatsApp">
+                  </div>
+                  <div className="footer-social-btn" aria-label="WhatsApp">
                     <FaWhatsapp size={15}/>
-                  </a>
+                  </div>
                 </div>
               </div>
 
