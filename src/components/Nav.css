@@ -6,12 +6,12 @@
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  padding: 20px 0;
+  padding: 16px 0;
   transition: padding 0.3s ease;
 }
 
 .nav-host.nav-scrolled {
-  padding: 10px 0;
+  padding: 8px 0;
 }
 
 .nav-host.nav-scrolled .nav-inner {
@@ -27,8 +27,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 10px 10px 20px;
-  /* Floating glass pill on first load */
+  padding: 10px 16px 10px 24px;
   background: linear-gradient(135deg, rgba(255,255,255,0.065), rgba(255,255,255,0.025));
   backdrop-filter: blur(20px) saturate(1.2);
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
@@ -51,11 +50,14 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
-@media (max-width: 480px) {
-  .logo-text { display: none; }
+/* Nav link buttons bigger */
+.nav-links .btn {
+  font-size: 15px !important;
+  padding: 10px 20px !important;
+  font-weight: 600 !important;
 }
 
 .nav-logo-img {
@@ -66,8 +68,13 @@
 }
 
 .nav-brand-logo {
-  height: 65px;
+  height: 80px;
   width: auto;
   object-fit: contain;
   display: block;
+}
+
+@media (max-width: 480px) {
+  .logo-text { display: none; }
+  .nav-brand-logo { height: 55px; }
 }
