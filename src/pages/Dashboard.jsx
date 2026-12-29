@@ -88,8 +88,11 @@ export default function Dashboard() {
     }
     setNameCheck({ status: 'checking' });
     nameCheckTimer.current = setTimeout(async () => {
+      // Check all usernames including drafts — select without published filter
       const { data } = await db.from('portfolios')
-        .select('id').eq('username', clean).maybeSingle();
+        .select('id, username')
+        .eq('username', clean)
+        .maybeSingle();
       const taken = data && data.id !== p?.id;
       setNameCheck({ status: taken ? 'taken' : 'free' });
     }, 450);
@@ -165,17 +168,24 @@ export default function Dashboard() {
       return;
     }
     setSaving(true);
-    const row = { ...p, published: publish };
+    // Explicit columns only — never overwrite views counter
+    const row = {
+      id:        p.id,
+      username:  p.username,
+      data:      p.data,
+      template:  p.template,
+      theme:     p.theme,
+      published: publish,
+    };
     const { error } = await db.from('portfolios').upsert(row);
     setSaving(false);
     if (error) {
       flash(error.code === '23505' ? 'That link name is already taken.' : error.message, 'error');
       return;
     }
-    setP(row);
+    setP(prev => ({ ...prev, published: publish }));
     if (publish) {
       const url = appUrl(p.username);
-      setQr(await QRCode.toDataURL(url, { width: 180, color: { dark: '#0d1024', light: '#f4f6ff' } }));
       flash(`Live at ${url}`, 'ok');
     } else {
       setQr('');
@@ -202,6 +212,22 @@ export default function Dashboard() {
   function addProject()       { setField('projects', [...projects, { name: '', category: '', link: '', image: '' }]); }
   function removeProject(i)   { setField('projects', projects.filter((_, j) => j !== i)); }
   function editProject(i,k,v) { setField('projects', projects.map((x,j) => j===i ? {...x,[k]:v} : x)); }
+
+  /* ── Profile completion % ── */
+  function profileCompletion() {
+    const checks = [
+      !!p.username,
+      !!d.name,
+      !!d.position,
+      !!d.photo,
+      !!d.phone || !!d.whatsapp,
+      !!d.email,
+      !!d.about,
+      !!d.company,
+      !!d.instagram || !!d.linkedin || !!d.website,
+    ];
+    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+  }
 
   /* ── Loading state ── */
   if (!p) return (
@@ -243,6 +269,23 @@ export default function Dashboard() {
                 )}
               </div>
             </div>
+
+            {/* Profile completion bar */}
+            {(() => {
+              const pct = profileCompletion();
+              const color = pct < 40 ? '#ff8080' : pct < 75 ? '#ffd166' : '#4eff91';
+              return (
+                <div className="ds-completion">
+                  <div className="ds-completion-top">
+                    <span>Profile completion</span>
+                    <span style={{ color }}>{pct}%</span>
+                  </div>
+                  <div className="ds-completion-bar">
+                    <div className="ds-completion-fill" style={{ width: `${pct}%`, background: color }}/>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Tab nav */}
             <nav className="ds-nav">

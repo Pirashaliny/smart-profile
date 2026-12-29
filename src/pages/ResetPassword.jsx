@@ -34,8 +34,7 @@ export default function ResetPassword() {
       <div className="auth-center">
         <div className="auth-card glass">
           <div className="auth-logo">
-            <div className="logo-mark">S</div>
-            <span className="logo-text">Smart Profile</span>
+            <img src="smartfolio-logo.png" alt="SmartFolio" className="auth-brand-logo"/>
           </div>
           <h1 className="auth-title">New password</h1>
           <p className="auth-sub">Choose a strong password</p>
