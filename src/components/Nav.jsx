@@ -29,10 +29,7 @@ export default function Nav() {
     <header className={`nav-host${scrolled ? ' nav-scrolled' : ''}`}>
       <div className="nav-inner container">
         <Link to="/" className="nav-logo">
-          <div className="logo-mark">
-            <img src="smart-logo.png" alt="Smart Profile" className="nav-logo-img"/>
-          </div>
-          <span className="logo-text">Smart Profile</span>
+          <img src="smartfolio-logo.png" alt="SmartFolio" className="nav-brand-logo"/>
         </Link>
 
         <div className="nav-links">

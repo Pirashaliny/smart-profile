@@ -64,3 +64,10 @@
   object-fit: cover;
   border-radius: 50%;
 }
+
+.nav-brand-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
