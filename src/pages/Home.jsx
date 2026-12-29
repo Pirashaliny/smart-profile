@@ -288,26 +288,76 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="site-footer page-wrap">
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <div className="footer-logo">
-                <div className="logo-mark">S</div>
-                <span className="logo-text">Smart Profile</span>
+      <footer className="site-footer">
+        {/* Top gradient divider */}
+        <div className="footer-divider"/>
+
+        <div className="footer-inner">
+          <div className="container">
+
+            {/* Main grid */}
+            <div className="footer-grid">
+
+              {/* Brand column */}
+              <div className="footer-brand-col">
+                <div className="footer-logo">
+                  <div className="logo-mark">S</div>
+                  <span className="logo-text">Smart Profile</span>
+                </div>
+                <p className="footer-brand-desc">
+                  Create your digital profile in minutes. Share it by link, QR code or NFC card.
+                </p>
+                {/* Social icons */}
+                <div className="footer-socials">
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
+                    <FaInstagram size={15}/>
+                  </a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="LinkedIn">
+                    <FaLinkedin size={15}/>
+                  </a>
+                  <a href="https://wa.me" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="WhatsApp">
+                    <FaWhatsapp size={15}/>
+                  </a>
+                </div>
               </div>
-              <p>Professional digital profiles for everyone.</p>
+
+              {/* Product column */}
+              <div className="footer-nav-col">
+                <p className="footer-col-title">Product</p>
+                <Link to="/">Home</Link>
+                <Link to="/register">Get Started</Link>
+                <Link to="/login">Sign In</Link>
+                <Link to="/contact">Contact Us</Link>
+              </div>
+
+              {/* Features column */}
+              <div className="footer-nav-col">
+                <p className="footer-col-title">Features</p>
+                <span>Digital Profile</span>
+                <span>QR Code</span>
+                <span>NFC Card</span>
+                <span>CV Auto-fill</span>
+              </div>
+
+              {/* CTA column */}
+              <div className="footer-cta-col">
+                <p className="footer-col-title">Get started free</p>
+                <p className="footer-cta-desc">Create your smart profile today. No credit card needed.</p>
+                <Link to="/register" className="btn btn-primary footer-cta-btn">
+                  Create my profile →
+                </Link>
+              </div>
+
             </div>
-            <nav className="footer-nav">
-              <span className="footer-nav-label">Product</span>
-              <Link to="/">Home</Link>
-              <Link to="/register">Register</Link>
-              <Link to="/login">Login</Link>
-              <Link to="/contact">Contact Us</Link>
-            </nav>
-          </div>
-          <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Smart. All rights reserved.</span>
+
+            {/* Bottom bar */}
+            <div className="footer-bottom">
+              <span>© {new Date().getFullYear()} Smart Profile. All rights reserved.</span>
+              <div className="footer-bottom-links">
+                <span>Made with ❤️ in Sri Lanka</span>
+              </div>
+            </div>
+
           </div>
         </div>
       </footer>
