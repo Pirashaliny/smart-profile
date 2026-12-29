@@ -1,21 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db, appUrl } from '../supabase';
 import {
   FaUsers, FaGlobe, FaFileAlt, FaTrash,
   FaSignOutAlt, FaSearch, FaEye, FaShieldAlt,
-  FaChartBar, FaSyncAlt
+  FaChartBar, FaSyncAlt, FaBell, FaCheckDouble
 } from 'react-icons/fa';
 import './AdminDashboard.css';
 
+const NOTIF_KEY = 'sp_admin_seen_ids';
+
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  const [users, setUsers]       = useState([]);
-  const [loading, setLoading]   = useState(true);
-  const [search, setSearch]     = useState('');
-  const [msg, setMsg]           = useState({ text: '', type: '' });
-  const [deleting, setDeleting] = useState(null);
+  const [users, setUsers]           = useState([]);
+  const [loading, setLoading]       = useState(true);
+  const [search, setSearch]         = useState('');
+  const [msg, setMsg]               = useState({ text: '', type: '' });
+  const [deleting, setDeleting]     = useState(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [notifOpen, setNotifOpen]   = useState(false);
+  const [seenIds, setSeenIds]       = useState(() => {
+    try { return JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]'); } catch { return []; }
+  });
+  const notifRef = useRef(null);
 
   useEffect(() => {
     if (!sessionStorage.getItem('sp_admin')) {
@@ -23,6 +30,15 @@ export default function AdminDashboard() {
     } else {
       loadData();
     }
+  }, []);
+
+  // Close notif dropdown on outside click
+  useEffect(() => {
+    function handle(e) {
+      if (notifRef.current && !notifRef.current.contains(e.target)) setNotifOpen(false);
+    }
+    document.addEventListener('mousedown', handle);
+    return () => document.removeEventListener('mousedown', handle);
   }, []);
 
   async function loadData(isRefresh = false) {
@@ -50,6 +66,10 @@ export default function AdminDashboard() {
     setDeleting(null);
     if (error) { flash(error.message, 'error'); return; }
     setUsers(prev => prev.filter(u => u.id !== user.id));
+    // remove from seen too
+    const updated = seenIds.filter(id => id !== user.id);
+    setSeenIds(updated);
+    localStorage.setItem(NOTIF_KEY, JSON.stringify(updated));
     flash(`Deleted "${user.username}" successfully.`, 'ok');
   }
 
@@ -57,6 +77,16 @@ export default function AdminDashboard() {
     sessionStorage.removeItem('sp_admin');
     navigate('/admin');
   }
+
+  function markAllSeen() {
+    const allIds = users.map(u => u.id);
+    setSeenIds(allIds);
+    localStorage.setItem(NOTIF_KEY, JSON.stringify(allIds));
+  }
+
+  // Notifications = users not yet seen
+  const notifications = users.filter(u => !seenIds.includes(u.id));
+  const unreadCount   = notifications.length;
 
   const filtered = users.filter(u => {
     const q = search.toLowerCase();
@@ -124,15 +154,73 @@ export default function AdminDashboard() {
             <h1 className="adm-header-title">Dashboard</h1>
             <p className="adm-header-sub">Manage all user profiles</p>
           </div>
-          <button
-            className="adm-refresh-btn"
-            onClick={() => loadData(true)}
-            disabled={refreshing}
-            title="Refresh"
-          >
-            <FaSyncAlt size={13} className={refreshing ? 'adm-spin' : ''}/>
-            {refreshing ? 'Refreshing…' : 'Refresh'}
-          </button>
+
+          <div className="adm-header-right">
+            {/* Notification bell */}
+            <div className="adm-notif-wrap" ref={notifRef}>
+              <button
+                className="adm-notif-btn"
+                onClick={() => setNotifOpen(o => !o)}
+                title="Notifications"
+              >
+                <FaBell size={16}/>
+                {unreadCount > 0 && (
+                  <span className="adm-notif-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="adm-notif-dropdown">
+                  <div className="adm-notif-head">
+                    <span>Notifications</span>
+                    {unreadCount > 0 && (
+                      <button className="adm-notif-mark" onClick={markAllSeen}>
+                        <FaCheckDouble size={11}/> Mark all read
+                      </button>
+                    )}
+                  </div>
+                  <div className="adm-notif-list">
+                    {notifications.length === 0 ? (
+                      <div className="adm-notif-empty">
+                        <FaBell size={22} opacity={0.2}/>
+                        <p>All caught up!</p>
+                      </div>
+                    ) : (
+                      notifications.slice(0, 8).map(u => (
+                        <div className="adm-notif-item" key={u.id}>
+                          <div className="adm-notif-avatar">
+                            {u.data?.photo
+                              ? <img src={u.data.photo} alt="" className="adm-avatar-img"/>
+                              : <span>{(u.data?.name || u.username || '?')[0].toUpperCase()}</span>
+                            }
+                          </div>
+                          <div className="adm-notif-text">
+                            <p className="adm-notif-name">{u.data?.name || u.username}</p>
+                            <p className="adm-notif-sub">New user joined · <span style={{color: u.published ? '#4eff91' : '#ffd166'}}>{u.published ? 'Published' : 'Draft'}</span></p>
+                          </div>
+                          <span className="adm-notif-dot"/>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  {notifications.length > 8 && (
+                    <div className="adm-notif-more">+{notifications.length - 8} more</div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Refresh */}
+            <button
+              className="adm-refresh-btn"
+              onClick={() => loadData(true)}
+              disabled={refreshing}
+              title="Refresh"
+            >
+              <FaSyncAlt size={13} className={refreshing ? 'adm-spin' : ''}/>
+              {refreshing ? 'Refreshing…' : 'Refresh'}
+            </button>
+          </div>
         </header>
 
         <div className="adm-content">
