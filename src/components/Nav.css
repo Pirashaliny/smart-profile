@@ -66,9 +66,8 @@
 }
 
 .nav-brand-logo {
-  height: 52px;
+  height: 65px;
   width: auto;
   object-fit: contain;
   display: block;
-  filter: brightness(0) invert(1);
 }
