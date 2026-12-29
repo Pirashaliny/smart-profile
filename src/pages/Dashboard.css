@@ -31,7 +31,7 @@
   z-index: 1;
   max-width: 1160px;
   margin: 0 auto;
-  padding: 100px 24px 60px;
+  padding: 130px 24px 60px;
 }
 
 /* ── Layout grid ── */
@@ -47,7 +47,7 @@
 ════════════════════════════════ */
 .dash-sidebar {
   position: sticky;
-  top: 90px;
+  top: 120px;
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -363,7 +363,7 @@
   .ds-templates-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 600px) {
-  .dash-container { padding: 90px 16px 40px; }
+  .dash-container { padding: 120px 16px 40px; }
   .ds-fields-grid { grid-template-columns: 1fr; }
   .ds-uploads { grid-template-columns: 1fr; }
   .ds-templates-grid { grid-template-columns: repeat(3, 1fr); }
