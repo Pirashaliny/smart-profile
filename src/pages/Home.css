@@ -115,13 +115,21 @@
   50%    {margin-top:-16px;filter:drop-shadow(28px 42px 64px rgba(0,0,0,.7))  drop-shadow(0 0 64px rgba(56,213,255,.35)) drop-shadow(0 0 110px rgba(139,108,255,.22))}
 }
 
-.phone-frame {
-  width:230px;
-  background:linear-gradient(170deg,#161a2e,#0a0c1a);
-  border-radius:38px; border:7px solid #111428;
-  overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+/* Hero phone image */
+.hero-phone-img {
+  width: 260px;
+  height: auto;
+  border-radius: 32px;
+  display: block;
+  user-select: none;
+  filter:
+    drop-shadow(24px 36px 56px rgba(0,0,0,.65))
+    drop-shadow(0 0 44px rgba(56,213,255,.22))
+    drop-shadow(0 0 80px rgba(139,108,255,.14));
+  animation: phone-float 5s ease-in-out infinite;
 }
+
+
 
 /* Notch */
 .phone-notch {

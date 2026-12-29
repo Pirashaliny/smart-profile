@@ -14,11 +14,11 @@ function PhoneMockup() {
     if (!el) return;
     const move = (e) => {
       const r = el.getBoundingClientRect();
-      const x = ((e.clientX - r.left - r.width  / 2) / (r.width  / 2)) * 12;
-      const y = ((e.clientY - r.top  - r.height / 2) / (r.height / 2)) * 9;
-      el.style.transform = `perspective(1000px) rotateY(${-14 + x}deg) rotateX(${5 - y}deg)`;
+      const x = ((e.clientX - r.left - r.width  / 2) / (r.width  / 2)) * 10;
+      const y = ((e.clientY - r.top  - r.height / 2) / (r.height / 2)) * 8;
+      el.style.transform = `perspective(1000px) rotateY(${-8 + x}deg) rotateX(${3 - y}deg)`;
     };
-    const reset = () => { el.style.transform = 'perspective(1000px) rotateY(-14deg) rotateX(5deg)'; };
+    const reset = () => { el.style.transform = 'perspective(1000px) rotateY(-8deg) rotateX(3deg)'; };
     window.addEventListener('mousemove', move);
     el.addEventListener('mouseleave', reset);
     return () => { window.removeEventListener('mousemove', move); el.removeEventListener('mouseleave', reset); };
@@ -36,71 +36,14 @@ function PhoneMockup() {
       {/* Floating particles */}
       {[1,2,3,4,5,6].map(i => <div key={i} className={`hv-particle hv-p${i}`}/>)}
 
-      {/* 3D Phone */}
+      {/* Hero phone image */}
       <div className="phone3d" ref={ref}>
-        <div className="phone-frame">
-          {/* Notch */}
-          <div className="phone-notch">
-            <div className="phone-notch-pill">
-              <div className="phone-notch-cam"/>
-              <div className="phone-notch-speaker"/>
-              <div className="phone-notch-cam"/>
-            </div>
-          </div>
-
-          {/* Screen */}
-          <div className="phone-screen">
-            {/* Gradient header with shimmer */}
-            <div className="phone-header-band">
-              <div className="phone-header-shimmer"/>
-            </div>
-
-            {/* Avatar */}
-            <div className="phone-avatar-wrap">
-              <div className="phone-avatar-ring">
-                <svg viewBox="0 0 40 40" width="100%" height="100%">
-                  <defs>
-                    <linearGradient id="avgrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#38d5ff"/>
-                      <stop offset="100%" stopColor="#8b6cff"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="20" cy="20" r="20" fill="url(#avgrad)"/>
-                  <text x="20" y="27" textAnchor="middle" fontSize="18" fontWeight="900"
-                    fontFamily="Manrope,sans-serif" fill="white">S</text>
-                </svg>
-              </div>
-            </div>
-
-            {/* Name */}
-            <p className="phone-name">Your Name</p>
-            <p className="phone-role">Founder &amp; CEO</p>
-
-            {/* Link buttons */}
-            <div className="phone-links">
-              {[
-                { label: 'Save Contact', color: '#3B7FED' },
-                { label: 'WhatsApp',     color: '#25D366' },
-                { label: 'Instagram',    color: '#E1306C' },
-                { label: 'LinkedIn',     color: '#0077B5' },
-              ].map(l => (
-                <div className="phone-link-item" key={l.label}>
-                  <span className="phone-link-dot" style={{ background: l.color }}/>
-                  <span>{l.label}</span>
-                  <span className="phone-chevron">›</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* NFC card floating beside */}
-        <div className="nfc-float">
-          <div className="nfc-inner">
-            <div className="nfc-s">S</div>
-            <div className="nfc-chip"/>
-          </div>
-        </div>
+        <img
+          src="hero-phone.png"
+          alt="Smart Profile app on phone"
+          className="hero-phone-img"
+          draggable={false}
+        />
       </div>
     </div>
   );
