@@ -75,7 +75,7 @@ function StyleIOS({ d, a, b }) {
       <div className="ci-bg" style={{background:`linear-gradient(160deg,#c8deff 0%,#ddeeff 40%,#c5d8ff 100%)`}}/>
       <div className="ci-content">
         <div className="ci-topbar">
-          <div className="ci-badge" style={{background:`linear-gradient(135deg,${a},${b})`}}>
+          <div className="ci-badge" style={{background: d.logo ? 'transparent' : `linear-gradient(135deg,${a},${b})`}}>
             {d.logo ? <img src={d.logo} alt="" className="ci-badge-logo"/> : <span>{initials}</span>}
           </div>
           <span className="ci-topbar-name">{d.name||'Your Name'}</span>
