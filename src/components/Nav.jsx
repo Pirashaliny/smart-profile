@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { db } from '../supabase';
 import { FaWhatsapp, FaBars, FaTimes } from 'react-icons/fa';
+import LangSwitcher from './LangSwitcher';
+import useLang from '../useLang';
 import './Nav.css';
 
 const WA_NUMBER = '94789999786';
@@ -15,6 +17,7 @@ export default function Nav() {
   const menuRef = useRef(null);
   const navigate  = useNavigate();
   const location  = useLocation();
+  const t = useLang();
 
   // Close menu on route change
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
@@ -64,19 +67,20 @@ export default function Nav() {
 
           {/* Desktop links */}
           <div className="nav-links nav-links-desktop">
-            <Link to="/" className="btn btn-ghost btn-sm">Home</Link>
-            <Link to="/contact" className="btn btn-ghost btn-sm">Contact Us</Link>
+            <Link to="/" className="btn btn-ghost btn-sm">{t.home}</Link>
+            <Link to="/contact" className="btn btn-ghost btn-sm">{t.contactUs}</Link>
             {user ? (
               <>
-                <Link to="/dashboard" className="btn btn-ghost btn-sm">Dashboard</Link>
-                <button className="btn btn-sm" onClick={logout}>Logout</button>
+                <Link to="/dashboard" className="btn btn-ghost btn-sm">{t.dashboard}</Link>
+                <button className="btn btn-sm" onClick={logout}>{t.logout}</button>
               </>
             ) : (
               <>
-                <Link to="/login" className="btn btn-ghost btn-sm">Login</Link>
-                <Link to="/register" className="btn btn-primary btn-sm">Get started</Link>
+                <Link to="/login" className="btn btn-ghost btn-sm">{t.login}</Link>
+                <Link to="/register" className="btn btn-primary btn-sm">{t.getStarted}</Link>
               </>
             )}
+            <LangSwitcher/>
           </div>
 
           {/* Hamburger button (mobile) */}
@@ -92,19 +96,20 @@ export default function Nav() {
         {/* Mobile dropdown menu */}
         {menuOpen && (
           <div className="nav-mobile-menu">
-            <Link to="/" className="nav-mobile-link">Home</Link>
-            <Link to="/contact" className="nav-mobile-link">Contact Us</Link>
+            <Link to="/" className="nav-mobile-link">{t.home}</Link>
+            <Link to="/contact" className="nav-mobile-link">{t.contactUs}</Link>
             {user ? (
               <>
-                <Link to="/dashboard" className="nav-mobile-link">Dashboard</Link>
-                <button className="nav-mobile-link nav-mobile-btn" onClick={logout}>Logout</button>
+                <Link to="/dashboard" className="nav-mobile-link">{t.dashboard}</Link>
+                <button className="nav-mobile-link nav-mobile-btn" onClick={logout}>{t.logout}</button>
               </>
             ) : (
               <>
-                <Link to="/login" className="nav-mobile-link">Login</Link>
-                <Link to="/register" className="nav-mobile-link nav-mobile-primary">Get started</Link>
+                <Link to="/login" className="nav-mobile-link">{t.login}</Link>
+                <Link to="/register" className="nav-mobile-link nav-mobile-primary">{t.getStarted}</Link>
               </>
             )}
+            <div style={{padding:'4px 8px'}}><LangSwitcher/></div>
           </div>
         )}
       </header>

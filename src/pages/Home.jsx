@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../components/Nav';
+import useLang from '../useLang';
 import {
   FaPhone, FaEnvelope, FaWhatsapp, FaInstagram,
   FaLinkedin, FaGlobe, FaMapMarkerAlt, FaStar
@@ -158,6 +159,7 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function Home() {
+  const t = useLang();
   return (
     <div className="home-page">
       <div className="aurora-bg" aria-hidden="true"/>
@@ -171,25 +173,22 @@ export default function Home() {
             <div className="hero-text">
               <div className="hero-eyebrow">
                 <span className="eyebrow-dot" aria-hidden="true"/>
-                Digital profiles for professionals
+                {t.heroEyebrow}
               </div>
               <h1 className="hero-h1">
-                Your details,<br/>
-                <span className="text-gradient">one beautiful</span><br/>
-                link.
+                {t.heroH1a}<br/>
+                <span className="text-gradient">{t.heroH1b}</span><br/>
+                {t.heroH1c}
               </h1>
-              <p className="hero-body">
-                Create a professional digital profile in minutes.
-                Share it by link, QR code or NFC card — and update it anytime.
-              </p>
+              <p className="hero-body">{t.heroBody}</p>
               <div className="hero-cta-row">
                 <Link to="/register" className="btn btn-primary hero-btn">
-                  Create my portfolio
+                  {t.heroCta}
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                     <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </Link>
-                <Link to="/login" className="btn btn-ghost hero-btn">Sign in</Link>
+                <Link to="/login" className="btn btn-ghost hero-btn">{t.heroSignIn}</Link>
               </div>
               <div className="hero-social-row">
                 <div className="hero-avatars">
@@ -197,7 +196,7 @@ export default function Home() {
                     <div key={i} className="hero-avatar-circle" style={{ background: c, zIndex: 4-i }}/>
                   ))}
                 </div>
-                <p><strong>Free to start</strong> · No credit card</p>
+                <p><strong>{t.heroFree}</strong></p>
               </div>
             </div>
             <PhoneMockup />
@@ -217,10 +216,15 @@ export default function Home() {
       {/* HOW IT WORKS */}
       <section className="steps-section page-wrap">
         <div className="container">
-          <div className="section-label">How it works</div>
-          <h2 className="section-h2">From zero to live<br/><span className="text-gradient">in four steps</span></h2>
+          <div className="section-label">{t.howItWorks}</div>
+          <h2 className="section-h2">{t.stepsTitle}<br/><span className="text-gradient">{t.stepsSpan}</span></h2>
           <div className="steps-row">
-            {STEPS.map((s, i) => (
+            {[
+              { n:'01', emoji:'👤', title: t.step1Title, body: t.step1Body },
+              { n:'02', emoji:'📝', title: t.step2Title, body: t.step2Body },
+              { n:'03', emoji:'🎨', title: t.step3Title, body: t.step3Body },
+              { n:'04', emoji:'🚀', title: t.step4Title, body: t.step4Body },
+            ].map((s, i, arr) => (
               <div className="step-item" key={s.n}>
                 <div className="step-card glass-sm">
                   <div className="step-num">{s.n}</div>
@@ -228,7 +232,7 @@ export default function Home() {
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
                 </div>
-                {i < STEPS.length - 1 && (
+                {i < arr.length - 1 && (
                   <div className="step-connector" aria-hidden="true">
                     <div className="connector-line"/>
                     <div className="connector-arrow">›</div>
@@ -243,8 +247,8 @@ export default function Home() {
       {/* BENTO FEATURES */}
       <section className="bento-section page-wrap">
         <div className="container">
-          <div className="section-label">Features</div>
-          <h2 className="section-h2">Everything you need<br/><span className="text-gradient">in one link</span></h2>
+          <div className="section-label">{t.features}</div>
+          <h2 className="section-h2">{t.featTitle}<br/><span className="text-gradient">{t.featSpan}</span></h2>
           <BentoGrid />
         </div>
       </section>
@@ -252,8 +256,8 @@ export default function Home() {
       {/* PLANS */}
       <section className="plans-section page-wrap">
         <div className="container">
-          <div className="section-label">Pricing</div>
-          <h2 className="section-h2">Start free,<br/><span className="text-gradient">upgrade when ready</span></h2>
+          <div className="section-label">{t.pricing}</div>
+          <h2 className="section-h2">{t.pricingTitle}<br/><span className="text-gradient">{t.pricingSpan}</span></h2>
           <div className="plans-grid">
             {PLANS.map(plan => (
               <div key={plan.name}
@@ -289,16 +293,10 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="site-footer">
-        {/* Top gradient divider */}
         <div className="footer-divider"/>
-
         <div className="footer-inner">
           <div className="container">
-
-            {/* Main grid */}
             <div className="footer-grid">
-
-              {/* Brand column */}
               <div className="footer-brand-col">
                 <div className="footer-logo">
                   <div className="logo-mark">
@@ -306,63 +304,43 @@ export default function Home() {
                   </div>
                   <span className="logo-text">Smart Profile</span>
                 </div>
-                <p className="footer-brand-desc">
-                  Create your digital profile in minutes. Share it by link, QR code or NFC card.
-                </p>
-                {/* Social icons */}
+                <p className="footer-brand-desc">{t.footerDesc}</p>
                 <div className="footer-socials">
-                  <div className="footer-social-btn" aria-label="Instagram">
-                    <FaInstagram size={15}/>
-                  </div>
-                  <div className="footer-social-btn" aria-label="LinkedIn">
-                    <FaLinkedin size={15}/>
-                  </div>
-                  <div className="footer-social-btn" aria-label="WhatsApp">
-                    <FaWhatsapp size={15}/>
-                  </div>
+                  <div className="footer-social-btn"><FaInstagram size={15}/></div>
+                  <div className="footer-social-btn"><FaLinkedin size={15}/></div>
+                  <div className="footer-social-btn"><FaWhatsapp size={15}/></div>
                 </div>
               </div>
-
-              {/* Product column */}
               <div className="footer-nav-col">
-                <p className="footer-col-title">Product</p>
-                <Link to="/">Home</Link>
-                <Link to="/register">Get Started</Link>
-                <Link to="/login">Sign In</Link>
-                <Link to="/contact">Contact Us</Link>
+                <p className="footer-col-title">{t.product}</p>
+                <Link to="/">{t.home}</Link>
+                <Link to="/register">{t.getStarted}</Link>
+                <Link to="/login">{t.login}</Link>
+                <Link to="/contact">{t.contactUs}</Link>
               </div>
-
-              {/* Features column */}
               <div className="footer-nav-col">
-                <p className="footer-col-title">Features</p>
+                <p className="footer-col-title">{t.featuresTxt}</p>
                 <span>Digital Profile</span>
                 <span>QR Code</span>
                 <span>NFC Card</span>
                 <span>CV Auto-fill</span>
               </div>
-
-              {/* CTA column */}
               <div className="footer-cta-col">
-                <p className="footer-col-title">Get started free</p>
-                <p className="footer-cta-desc">Create your smart profile today. No credit card needed.</p>
-                <Link to="/register" className="btn btn-primary footer-cta-btn">
-                  Create my profile →
-                </Link>
+                <p className="footer-col-title">{t.getStartedFree}</p>
+                <p className="footer-cta-desc">{t.ctaDesc}</p>
+                <Link to="/register" className="btn btn-primary footer-cta-btn">{t.createProfile}</Link>
               </div>
-
             </div>
-
-            {/* Bottom bar */}
             <div className="footer-bottom">
               <span>© {new Date().getFullYear()} Smart Profile. All rights reserved.</span>
               <div className="footer-bottom-links">
-                <span>Made with ❤️ in Sri Lanka</span>
+                <span>{t.madeWith}</span>
               </div>
             </div>
-
           </div>
         </div>
       </footer>
     </div>
-  );
+  )
+
 }
