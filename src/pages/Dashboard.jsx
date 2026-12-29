@@ -133,7 +133,10 @@ export default function Dashboard() {
     if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { flash('PNG, JPG or WebP only.', 'error'); return; }
     if (file.size > 5e6) { flash('Max 5 MB.', 'error'); return; }
     const ext  = file.type.split('/')[1];
-    const path = `${p.id}/${crypto.randomUUID()}.${ext}`;
+    const uid  = typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const path = `${p.id}/${uid}.${ext}`;
     const { error } = await db.storage.from('media').upload(path, file);
     if (error) { flash(error.message, 'error'); return; }
     done(db.storage.from('media').getPublicUrl(path).data.publicUrl);

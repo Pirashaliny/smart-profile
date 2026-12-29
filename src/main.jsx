@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React from 'react';
 import './style.css';
 
 import Home          from './pages/Home';
@@ -15,19 +16,41 @@ import AdminDashboard from './pages/AdminDashboard';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
+class ErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { error: false }; }
+  static getDerivedStateFromError() { return { error: true }; }
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{minHeight:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',background:'#07080f',color:'#fff',padding:'24px',textAlign:'center'}}>
+          <div style={{fontSize:48,marginBottom:16}}>⚠️</div>
+          <h2 style={{marginBottom:8}}>Something went wrong</h2>
+          <p style={{color:'#8892b0',marginBottom:24}}>Please refresh the page to try again.</p>
+          <button onClick={() => window.location.reload()} style={{padding:'12px 24px',borderRadius:'10px',background:'linear-gradient(135deg,#38d5ff,#8b6cff)',border:'none',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:14}}>
+            Refresh page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter basename={basename}>
-    <Routes>
-      <Route path="/"                  element={<Home />} />
-      <Route path="/login"             element={<Login />} />
-      <Route path="/register"          element={<Register />} />
-      <Route path="/forgot-password"   element={<ForgotPassword />} />
-      <Route path="/reset-password"    element={<ResetPassword />} />
-      <Route path="/dashboard"         element={<Dashboard />} />
-      <Route path="/contact"           element={<Contact />} />
-      <Route path="/admin"             element={<AdminLogin />} />
-      <Route path="/admin/dashboard"   element={<AdminDashboard />} />
-      <Route path="/:username"         element={<PublicProfile />} />
-    </Routes>
-  </BrowserRouter>
+  <ErrorBoundary>
+    <BrowserRouter basename={basename}>
+      <Routes>
+        <Route path="/"                  element={<Home />} />
+        <Route path="/login"             element={<Login />} />
+        <Route path="/register"          element={<Register />} />
+        <Route path="/forgot-password"   element={<ForgotPassword />} />
+        <Route path="/reset-password"    element={<ResetPassword />} />
+        <Route path="/dashboard"         element={<Dashboard />} />
+        <Route path="/contact"           element={<Contact />} />
+        <Route path="/admin"             element={<AdminLogin />} />
+        <Route path="/admin/dashboard"   element={<AdminDashboard />} />
+        <Route path="/:username"         element={<PublicProfile />} />
+      </Routes>
+    </BrowserRouter>
+  </ErrorBoundary>
 );
