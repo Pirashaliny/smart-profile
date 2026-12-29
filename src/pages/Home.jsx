@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../components/Nav';
+import {
+  FaPhone, FaEnvelope, FaWhatsapp, FaInstagram,
+  FaLinkedin, FaGlobe, FaMapMarkerAlt, FaStar
+} from 'react-icons/fa';
 import './Home.css';
 
 /* ══════════════════════════════════════════
@@ -53,12 +57,24 @@ function PhoneMockup() {
    BENTO GRID
 ══════════════════════════════════════════ */
 function BentoGrid() {
+  const icons = [
+    { Icon: FaPhone,        bg: '#34C759' },
+    { Icon: FaEnvelope,     bg: '#FF9500' },
+    { Icon: FaWhatsapp,     bg: '#25D366' },
+    { Icon: FaInstagram,    bg: 'linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366)' },
+    { Icon: FaLinkedin,     bg: '#0077B5' },
+    { Icon: FaGlobe,        bg: '#5856D6' },
+    { Icon: FaMapMarkerAlt, bg: '#FF3B30' },
+    { Icon: FaStar,         bg: '#FBBC04' },
+  ];
   return (
     <div className="bento-grid">
       <div className="bento-card bento-big glass-sm">
         <div className="bento-icon-row">
-          {['📞','✉️','💬','📸','💼','🌐','📍','⭐'].map(i => (
-            <div className="bento-icon-bubble" key={i}>{i}</div>
+          {icons.map(({ Icon, bg }, i) => (
+            <div className="bento-icon-bubble" key={i} style={{ background: bg }}>
+              <Icon size={15} color="#fff"/>
+            </div>
           ))}
         </div>
         <h3>All your contacts, one tap</h3>
