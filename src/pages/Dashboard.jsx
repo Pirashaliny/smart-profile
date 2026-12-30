@@ -5,7 +5,7 @@ import { db, appUrl } from '../supabase';
 import ProfileTemplate, { TEMPLATES, THEMES } from '../templates/index';
 import { readCV } from '../cv';
 import Nav from '../components/Nav';
-import VisitingCard from './VisitingCard';
+import VisitingCard from '../VisitingCard';
 import { FaEye, FaCopy, FaDownload, FaCheck } from 'react-icons/fa';
 import './Dashboard.css';
 
@@ -521,8 +521,20 @@ export default function Dashboard() {
             {tab === 'card' && (
               <div className="dash-section">
                 <h2 className="dash-title">Business Card</h2>
-                <p className="ds-preview-hint">Download a print-ready visiting card with your profile details.</p>
-                <VisitingCard p={p}/>
+                <p className="ds-preview-hint">Design and download your print-ready visiting card.</p>
+                <VisitingCard
+                  d={{
+                    name:     d.name     || '',
+                    position: d.position || '',
+                    company:  d.company  || '',
+                    phone:    d.phone    || '',
+                    email:    d.email    || '',
+                    website:  d.website  || '',
+                    photo:    d.photo    || '',
+                    logo:     d.logo     || '',
+                  }}
+                  link={p.username ? appUrl(p.username) : ''}
+                />
               </div>
             )}
 
