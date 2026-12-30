@@ -20,9 +20,10 @@ canvas{width:100%;border-radius:8px;box-shadow:0 8px 24px #000a}#list canvas{cur
 </div>
 <h2>Select a design</h2><div id="list"></div>
 <h2>Front and back</h2><div class="f"><canvas id="front"></canvas><canvas id="back"></canvas></div>
-<p><button id="d1">Download front</button> <button id="d2">Download back</button> (PNG, 90 × 54 mm with 3 mm bleed, 300 DPI)</p>
+<p><button id="d1">Download front</button> <button id="d2">Download back</button> <button id="d3" style="background:#7c3aed">⬇ Download PDF (front+back)</button> (PNG, 90 × 54 mm with 3 mm bleed, 300 DPI)</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),W=1063,H=638,B=35;let pick=0,logo=null,photo=null;
 // name, background, text colour, shape, text x, alignment
@@ -86,6 +87,21 @@ $("photo").oninput=e=>{const f=e.target.files[0];if(!f)return;const im=new Image
 $("logo").oninput=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{logo=im;draw()};im.src=URL.createObjectURL(f)};
 const save=(id,n)=>{const a=document.createElement("a");a.href=$(id).toDataURL("image/png");a.download=n;a.click()};
 $("d1").onclick=()=>save("front","card-front.png");$("d2").onclick=()=>save("back","card-back.png");
+$("d3").onclick=()=>{
+  try {
+    const {jsPDF}=window.jspdf;
+    // 90×54mm card with 3mm bleed = 96×60mm
+    const pdf=new jsPDF({orientation:"landscape",unit:"mm",format:[96,60]});
+    // Front page
+    const fData=$("front").toDataURL("image/png");
+    pdf.addImage(fData,"PNG",0,0,96,60);
+    // Back page
+    pdf.addPage([96,60],"landscape");
+    const bData=$("back").toDataURL("image/png");
+    pdf.addImage(bData,"PNG",0,0,96,60);
+    pdf.save(($("name").value||"card")+"-visiting-card.pdf");
+  } catch(e){alert("PDF download failed: "+e.message);}
+};
 window.setCard=d=>{const map={name:d.name,pos:d.position,co:d.company,phone:d.phone,email:d.email,web:d.website,link:d.link};
 for(const k in map)$(k).value=map[k]||"";
 const load=(src,done)=>{if(!src)return done(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>done(im);im.onerror=()=>done(null);im.src=src};
