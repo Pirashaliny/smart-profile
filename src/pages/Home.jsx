@@ -4,7 +4,7 @@ import Nav from '../components/Nav';
 import useLang from '../useLang';
 import {
   FaPhone, FaEnvelope, FaWhatsapp, FaInstagram,
-  FaFacebook, FaGlobe, FaMapMarkerAlt, FaStar
+  FaFacebook, FaLinkedin, FaGlobe, FaMapMarkerAlt, FaStar
 } from 'react-icons/fa';
 import './Home.css';
 
