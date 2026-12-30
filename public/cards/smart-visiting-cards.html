@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visiting cards</title>
+<style>
+body{margin:0;padding:20px;background:#070b18;color:#eef2ff;font:15px system-ui,sans-serif}
+main{max-width:1100px;margin:auto}.f,#list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+input,button{padding:10px;border-radius:10px;border:1px solid #33407a;background:#111830;color:#fff;font:inherit}button{cursor:pointer;background:#1d5fe0}
+canvas{width:100%;border-radius:8px;box-shadow:0 8px 24px #000a}#list canvas{cursor:pointer;border:3px solid transparent}#list canvas.on{border-color:#38d5ff}
+</style>
+<main>
+<h1>Visiting card designs</h1>
+<div class="f">
+<input id="name" value="Your Name"><input id="pos" value="Position"><input id="co" value="" placeholder="Company name">
+<input id="phone" value="+94 77 000 0000"><input id="email" value="name@company.com"><input id="web" value="www.company.com">
+<input id="link" value="https://pirashaliny.github.io/smart-profile/" title="QR link">
+<label>Photo <input type="file" id="photo" accept="image/*"></label>
+<label><input type="checkbox" id="qf" checked> Small QR on front</label>
+<label>Logo <input type="file" id="logo" accept="image/*"></label>
+<label>Colour <input type="color" id="c" value="#1d6bf0"></label>
+</div>
+<h2>Select a design</h2><div id="list"></div>
+<h2>Front and back</h2><div class="f"><canvas id="front"></canvas><canvas id="back"></canvas></div>
+<p><button id="d1">Download front</button> <button id="d2">Download back</button> (PNG, 90 × 54 mm with 3 mm bleed, 300 DPI)</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),W=1063,H=638,B=35;let pick=0,logo=null,photo=null;
+// name, background, text colour, shape, text x, alignment
+const D=[["Blue Ring","#0d1b3d","#ffffff","ring",80,"left",["circle",840,319,170,"#ffffff"],"#0a8fe0"],["Orange Swoosh","#ffffff","#1f1a17","swoosh",80,"left",null,"#f08019"],["Gold Orbit","#161616","#ffffff","orbit",80,"left",["circle",840,319,170,"#ffffff"],"#f7a01b"],["Purple Curve","#ffffff","#2a1540","curve",80,"left",["circle",840,319,170,"#ffffff"],"#6d2f91"],["Teal Waves","#ffffff","#10393d","teal",80,"left",null,"#0fa9ad"],["Navy Shield","#f4f6fa","#10294d","shield",80,"left",null,"#0b3a78"],["Photo Gold","#0c0f17","#ffffff","p",80,"left",["circle",850,319,195,"#d4af37"]],["Photo Panel","#ffffff","#0f172a","p",80,"left",["rect",660,-B,403+B,H+2*B,"accent"]],["Photo Navy","#081427","#ffffff","p",470,"left",["rect",-B,-B,420+B,H+2*B,"#d4af37"]],["Photo Studio","#f6f1e7","#1c1917","p",80,"left",["arch",680,80,320,H-80+B,"accent"]],["Navy Gold","#0b1b33","#ffffff","navy",430,"left"],["Diagonal","#ffffff","#0f172a","diag",90,"left"],["Executive","#ffffff","#111827","side",470,"left"],["Tech","#06101f","#e8f4ff","tech",90,"left"],["Monogram","#f6f4ef","#1c1c1c","mono",90,"left"],["Ribbon","#111827","#ffffff","ribbon",90,"left"],["Classic","#ffffff","#111827","bar",100,"left"],["Midnight","#070b18","#ffffff","glow",90,"left"],["Split","#ffffff","#111827","split",430,"left"],["Wave","#ffffff","#0f172a","wave",90,"left"],["Centre","#f8f5ee","#1f2937","frame",531,"center"],["Luxury","#151515","#f2d58a","line",90,"left"],["Corner","#ffffff","#111827","corner",90,"left"],["Bold","accent","#ffffff","circle",90,"left"]];
+function art(x,s,c){const disc=(a,b,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()},shadow=n=>{x.shadowColor="#0007";x.shadowBlur=n},
+curve=(f,q)=>{x.fillStyle=f;x.beginPath();x.moveTo(q[0],q[1]);x.bezierCurveTo(...q.slice(2));x.lineTo(W+B,H+B);x.lineTo(W+B,-B);x.fill()};x.save();
+if(s==="ring"){x.fillStyle=c;x.fillRect(-B,500,W+2*B,42);x.fillRect(600,100,W,24);shadow(30);disc(840,319,250,c);disc(840,319,215,"#0d1b3d");disc(840,319,190,c);disc(840,319,165,"#fff")}
+if(s==="swoosh"){shadow(20);curve("#2b2320",[560,-B,760,200,520,420,700,H+B]);curve(c,[640,-B,900,220,580,450,860,H+B]);curve("#fff",[860,-B,1000,250,760,470,1010,H+B]);curve(c,[900,-B,1050,260,800,480,1050,H+B])}
+if(s==="orbit"){x.fillStyle=c;x.fillRect(-B,290,W+2*B,58);shadow(30);disc(840,319,255,c);disc(840,319,215,"#161616")}
+if(s==="curve"){shadow(25);curve(c,[590,-B,560,190,620,520,900,H+B]);disc(840,319,205,"#fff")}
+if(s==="teal"){["#0fa9ad33","#0fa9ad66",c].forEach((f,i)=>curve(i===2?c:f,[620+i*110,-B,520+i*110,250,900+i*60,380,700+i*130,H+B]))}
+if(s==="shield"){shadow(30);x.fillStyle=c;x.beginPath();x.roundRect(650,-200,340,720,170);x.fill();x.fillRect(-B,H-24,W+2*B,24+B)}
+x.restore()}
+function base(x,d){const c=d[7]||$("c").value,[,bg,,s]=d;x.fillStyle=bg==="accent"?c:bg;x.fillRect(-B,-B,W+2*B,H+2*B);x.fillStyle=x.strokeStyle=c;
+if(s==="navy"){x.fillStyle="#081427";x.fillRect(-B,-B,B+360,H+2*B);x.fillStyle="#d4af37";x.fillRect(360,-B,7,H+2*B)}
+if(s==="diag"){const poly=(f,a)=>{x.fillStyle=f;x.beginPath();a.forEach(q=>x.lineTo(...q));x.fill()};poly("#0f172a",[[770,-B],[W+B,-B],[W+B,H+B],[930,H+B]]);poly(c,[[720,-B],[770,-B],[930,H+B],[880,H+B]])}
+if(s==="side"){x.fillStyle="#111827";x.fillRect(-B,-B,B+400,H+2*B);x.fillStyle=c;x.fillRect(400,120,8,H-240)}
+if(s==="tech"){x.globalAlpha=.55;x.lineWidth=3;for(let i=0;i<7;i++){const y=40+i*42,e=820+(i%3)*50;x.beginPath();x.moveTo(W+B,y);x.lineTo(e+60,y);x.lineTo(e,y+40);x.stroke();x.beginPath();x.arc(e,y+40,7,0,7);x.fill()}x.globalAlpha=1;x.fillRect(-B,H-14,W+2*B,14+B)}
+if(s==="mono"){x.globalAlpha=.1;x.textAlign="right";x.font="800 560px Georgia,serif";x.fillText(($("co").value[0]||"").toUpperCase(),W-30,520);x.globalAlpha=1;x.fillRect(90,290,120,6)}
+if(s==="ribbon"){x.fillRect(W-250,-B,120,B+210);x.fillStyle="#111827";x.beginPath();x.moveTo(W-250,210);x.lineTo(W-190,160);x.lineTo(W-130,210);x.fill()}
+art(x,s,c);
+if(s==="bar")x.fillRect(-B,-B,B+38,H+2*B);
+if(s==="glow"){const g=x.createRadialGradient(W,0,0,W,0,700);g.addColorStop(0,c);g.addColorStop(1,"transparent");x.fillStyle=g;x.fillRect(-B,-B,W+2*B,H+2*B)}
+if(s==="split")x.fillRect(-B,-B,B+360,H+2*B);
+if(s==="wave"){x.beginPath();x.moveTo(-B,540);x.bezierCurveTo(300,450,650,690,W+B,500);x.lineTo(W+B,H+B);x.lineTo(-B,H+B);x.fill()}
+if(s==="frame"){x.lineWidth=5;x.strokeRect(36,36,W-72,H-72)}
+if(s==="line"){x.fillStyle="#c9a227";x.fillRect(90,270,240,5)}
+if(s==="corner"){x.beginPath();x.moveTo(W+B,-B);x.lineTo(W-330,-B);x.lineTo(W+B,330);x.fill()}
+if(s==="circle"){x.fillStyle="#ffffff22";x.beginPath();x.arc(W,H,360,0,7);x.fill()}}
+function text(x,t,px,y,size,max,weight=400){x.font=`${weight} ${size}px system-ui,Arial`;x.fillText(t,px,y,max)}
+function person(x,d){const [k,a,b,w,h,e]=d[6],c=d[7]||$("c").value,col=v=>v==="accent"?c:v;x.save();x.beginPath();
+let bx=a,by=b,bw=w,bh=h;
+if(k==="circle"){x.arc(a,b,w,0,7);bx=a-w;by=b-w;bw=bh=2*w}
+else if(k==="arch"){x.moveTo(a,b+h);x.lineTo(a,b+w/2);x.arc(a+w/2,b+w/2,w/2,Math.PI,0);x.lineTo(a+w,b+h)}else x.rect(a,b,w,h);
+x.closePath();x.clip();x.fillStyle=k==="arch"?c:"#cbd5e1";x.fillRect(bx,by,bw,bh);
+if(photo){const s=Math.max(bw/photo.width,bh/photo.height),iw=photo.width*s,ih=photo.height*s;x.drawImage(photo,bx+(bw-iw)/2,by+(bh-ih)*.2,iw,ih)}
+else{x.fillStyle="#64748b";x.textAlign="center";x.font="600 36px system-ui";x.fillText("Add photo",bx+bw/2,by+bh/2)}
+x.restore();x.strokeStyle=x.fillStyle=col(k==="circle"?e:k==="rect"?e:e);
+if(k==="circle"){x.lineWidth=8;x.beginPath();x.arc(a,b,w+14,0,7);x.stroke()}
+if(k==="rect")x.fillRect(a<0?a+w:a-9,-B,9,H+2*B)}
+const qrPos=d=>d[6]&&d[6][0]!=="rect"?[520,H-185]:[W-185,H-185];
+function smallQR(x,d){if(!$("qf").checked||!window.QRCode)return;const q=document.createElement("div");new QRCode(q,{text:$("link").value,width:300,height:300,correctLevel:QRCode.CorrectLevel.M});
+const [a,b]=qrPos(d);x.fillStyle="#fff";x.fillRect(a,b,150,150);x.imageSmoothingEnabled=false;x.drawImage(q.querySelector("canvas"),a+10,b+10,130,130);x.imageSmoothingEnabled=true}
+function front(cv,d){cv.width=W+2*B;cv.height=H+2*B;const x=cv.getContext("2d");x.translate(B,B);base(x,d);
+const [,,ink,s,px,al]=d,max=d[7]?500:d[6]?(d[6][0]==="rect"&&d[6][1]<0?W-px-50:520):al==="center"?W-160:W-px-70,y=al==="center"?250:d[6]?220:200;x.textAlign=al;x.fillStyle=ink;
+text(x,$("name").value,px,y,66,max,800);text(x,$("pos").value,px,y+52,34,max);
+text(x,$("co").value,px,y+130,38,max,700);[["\u260E","phone"],["\u2709","email"],["\u2316","web"]].forEach(([ic,id],i)=>{const t=$(id).value,cy=y+200+i*52,on=$("qf").checked;let m=s==="wave"?550:s==="diag"?620:max;if(al==="center")return text(x,t,px,cy,31,on?Math.min(m,660):m);if(on)m=Math.min(m,qrPos(d)[0]-px-20);
+x.fillStyle=d[7]||$("c").value;x.beginPath();x.arc(px+19,cy-11,21,0,7);x.fill();x.fillStyle="#fff";x.textAlign="center";text(x,ic,px+19,cy,26,30);x.textAlign="left";x.fillStyle=ink;text(x,t,px+56,cy,30,m-56)});
+if(d[6])person(x,d);
+if(logo){const h=d[6]?80:100,w=Math.min(h*logo.width/logo.height,240),lx=d[7]?(d[6]?px:760):d[6]?px:["split","side","navy"].includes(s)?70:al==="center"?531-w/2:W-w-70,ly=d[7]?(d[6]?50:270):d[6]?50:["split","side","navy"].includes(s)?260:al==="center"?60:70;
+if(s==="ribbon")x.globalAlpha=1;x.fillStyle="#fff";x.fillRect(lx-10,ly-10,w+20,w*logo.height/logo.width+20);x.drawImage(logo,lx,ly,w,w*logo.height/logo.width)}
+smallQR(x,d)}
+function back(cv,d){cv.width=W+2*B;cv.height=H+2*B;const x=cv.getContext("2d");x.translate(B,B);base(x,d);
+const q=document.createElement("div");if(window.QRCode){new QRCode(q,{text:$("link").value,width:300,height:300});x.fillStyle="#fff";x.fillRect(W/2-170,90,340,340);x.drawImage(q.querySelector("canvas"),W/2-150,110)}
+x.textAlign="center";x.fillStyle=d[2];if((d[7]||["split","wave","side","navy","diag"].includes(d[3]))){x.fillStyle="#fff";x.fillRect(W/2-260,455,520,105);x.fillStyle="#111827"}
+text(x,$("co").value,W/2,500,40,500,800);text(x,"Scan to view my profile",W/2,545,28,500)}
+function draw(){D.forEach((d,i)=>{const cv=$("list").children[i];front(cv,d);cv.className=i===pick?"on":""});front($("front"),D[pick]);back($("back"),D[pick])}
+D.forEach((d,i)=>{const cv=document.createElement("canvas");cv.title=d[0];cv.tabIndex=0;cv.onclick=cv.onkeydown=()=>{pick=i;draw()};$("list").append(cv)});
+document.querySelectorAll("input").forEach(e=>e.oninput=draw);
+$("photo").oninput=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{photo=im;draw()};im.src=URL.createObjectURL(f)};
+$("logo").oninput=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{logo=im;draw()};im.src=URL.createObjectURL(f)};
+const save=(id,n)=>{const a=document.createElement("a");a.href=$(id).toDataURL("image/png");a.download=n;a.click()};
+$("d1").onclick=()=>save("front","card-front.png");$("d2").onclick=()=>save("back","card-back.png");
+window.setCard=d=>{const map={name:d.name,pos:d.position,co:d.company,phone:d.phone,email:d.email,web:d.website,link:d.link};
+for(const k in map)$(k).value=map[k]||"";
+const load=(src,done)=>{if(!src)return done(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>done(im);im.src=src};
+load(d.photo,i=>{photo=i;draw()});load(d.logo,i=>{logo=i;draw()});draw()};
+draw();
+</script>
