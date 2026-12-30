@@ -88,7 +88,7 @@ const save=(id,n)=>{const a=document.createElement("a");a.href=$(id).toDataURL("
 $("d1").onclick=()=>save("front","card-front.png");$("d2").onclick=()=>save("back","card-back.png");
 window.setCard=d=>{const map={name:d.name,pos:d.position,co:d.company,phone:d.phone,email:d.email,web:d.website,link:d.link};
 for(const k in map)$(k).value=map[k]||"";
-const load=(src,done)=>{if(!src)return done(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>done(im);im.src=src};
+const load=(src,done)=>{if(!src)return done(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>done(im);im.onerror=()=>done(null);im.src=src};
 load(d.photo,i=>{photo=i;draw()});load(d.logo,i=>{logo=i;draw()});draw()};
 draw();
 </script>
