@@ -336,7 +336,7 @@
 
 /* ══ PLANS ══ */
 .plans-section { padding:100px 0; position:relative; z-index:1; }
-.plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start; }
+.plans-grid { display:grid; grid-template-columns: 1fr; gap:20px; max-width: 560px; margin: 0 auto; }
 .plan-card {
   padding:32px 28px; border-radius:24px;
   border:1px solid rgba(255,255,255,.08);
@@ -365,7 +365,7 @@
 .plan-price-wrap { display:flex; align-items:baseline; gap:6px; }
 .plan-price { font:800 30px 'Manrope',sans-serif; color:var(--text); letter-spacing:-.02em; }
 .plan-sub   { font-size:13px; color:var(--muted); }
-.plan-feats { list-style:none; display:flex; flex-direction:column; gap:10px; flex:1; }
+.plan-feats { list-style:none; display:grid; grid-template-columns: 1fr 1fr; gap:10px 20px; flex:1; }
 .plan-feats li { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text2); }
 .plan-btn { margin-top:4px; justify-content:center; }
 
@@ -486,7 +486,7 @@
   .hero-visual { order:-1; height:auto; min-height:360px; }
   .hero-phone-img { width: 320px; }
   .ring-1{width:300px;height:300px} .ring-2{width:370px;height:370px} .ring-3{width:240px;height:240px}
-  .plans-grid { grid-template-columns:1fr; max-width:440px; margin:0 auto; }
+  .plans-grid { max-width: 560px; margin: 0 auto; }
   .plan-featured { transform:none; } .plan-featured:hover { transform:translateY(-10px); }
   .footer-grid { grid-template-columns:1fr; gap:28px; }
 }

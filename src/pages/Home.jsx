@@ -133,22 +133,25 @@ const STEPS = [
 
 const PLANS = [
   {
-    name: 'Free', price: 'LKR 0', sub: 'forever',
-    color: 'rgba(255,255,255,0.05)',
-    features: ['1 portfolio','3 templates','QR code','Shareable link','Save Contact (vCard)'],
-    cta: 'Start free', highlight: false,
-  },
-  {
-    name: 'Pro', price: 'LKR 990', sub: '/ month', badge: 'Most popular',
+    name: 'SmartFolio',
+    price: 'LKR 0',
+    sub: '6 months free',
+    badge: '🎉 Limited offer',
     color: 'linear-gradient(135deg, rgba(56,213,255,0.08), rgba(139,108,255,0.08))',
-    features: ['1 portfolio','All templates + colours','CV auto-fill','WhatsApp share','QR code download','Analytics (soon)'],
-    cta: 'Get started', highlight: true,
-  },
-  {
-    name: 'Company', price: 'Custom', sub: 'contact us',
-    color: 'rgba(255,255,255,0.03)',
-    features: ['Unlimited staff','One brand design','Admin dashboard','Priority support','Onboarding help'],
-    cta: 'Talk to us', highlight: false,
+    features: [
+      '1 professional portfolio',
+      'All templates + colours',
+      'CV auto-fill from PDF',
+      'QR code download',
+      'WhatsApp & link share',
+      'Save Contact (vCard)',
+      'Profile view counter',
+      'Username availability check',
+      'Mobile & tablet responsive',
+      'Dark & light mode',
+    ],
+    cta: 'Get started free',
+    highlight: true,
   },
 ];
 
