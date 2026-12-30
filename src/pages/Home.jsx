@@ -4,7 +4,7 @@ import Nav from '../components/Nav';
 import useLang from '../useLang';
 import {
   FaPhone, FaEnvelope, FaWhatsapp, FaInstagram,
-  FaLinkedin, FaGlobe, FaMapMarkerAlt, FaStar
+  FaFacebook, FaGlobe, FaMapMarkerAlt, FaStar
 } from 'react-icons/fa';
 import './Home.css';
 
@@ -302,16 +302,19 @@ export default function Home() {
             <div className="footer-grid">
               <div className="footer-brand-col">
                 <div className="footer-logo">
-                  <div className="logo-mark">
-                    <img src="smart-logo.png" alt="Smart Profile" className="nav-logo-img"/>
-                  </div>
-                  <span className="logo-text">Smart Profile</span>
+                  <img src="smartfolio-logo.png" alt="SmartFolio" className="footer-brand-logo"/>
                 </div>
                 <p className="footer-brand-desc">{t.footerDesc}</p>
                 <div className="footer-socials">
-                  <div className="footer-social-btn"><FaInstagram size={15}/></div>
-                  <div className="footer-social-btn"><FaLinkedin size={15}/></div>
-                  <div className="footer-social-btn"><FaWhatsapp size={15}/></div>
+                  <a href="https://www.instagram.com/smartoffice1111" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
+                    <FaInstagram size={15}/>
+                  </a>
+                  <a href="https://www.facebook.com/smartpvtltd" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Facebook">
+                    <FaFacebook size={15}/>
+                  </a>
+                  <a href="https://wa.me/94789999786" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="WhatsApp">
+                    <FaWhatsapp size={15}/>
+                  </a>
                 </div>
               </div>
               <div className="footer-nav-col">
@@ -336,9 +339,6 @@ export default function Home() {
             </div>
             <div className="footer-bottom">
               <span>© {new Date().getFullYear()} Smart Profile. All rights reserved.</span>
-              <div className="footer-bottom-links">
-                <span>{t.madeWith}</span>
-              </div>
             </div>
           </div>
         </div>

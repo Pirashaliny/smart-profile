@@ -395,6 +395,7 @@
 /* Brand col */
 .footer-brand-col { display: flex; flex-direction: column; gap: 14px; }
 .footer-logo  { display: flex; align-items: center; gap: 10px; }
+.footer-brand-logo { height: 36px; width: auto; object-fit: contain; display: block; }
 .footer-brand-desc {
   font-size: 13px;
   color: var(--muted);
