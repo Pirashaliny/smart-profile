@@ -5,6 +5,7 @@ import { db, appUrl } from '../supabase';
 import ProfileTemplate, { TEMPLATES, THEMES } from '../templates/index';
 import { readCV } from '../cv';
 import Nav from '../components/Nav';
+import VisitingCard from './VisitingCard';
 import { FaEye, FaCopy, FaDownload, FaCheck } from 'react-icons/fa';
 import './Dashboard.css';
 
@@ -295,6 +296,7 @@ export default function Dashboard() {
               {[
                 { id: 'details', label: 'Details',  icon: '📝' },
                 { id: 'design',  label: 'Design',   icon: '🎨' },
+                { id: 'card',    label: 'Biz Card',  icon: '💳' },
                 { id: 'preview', label: 'Preview',  icon: '👁' },
               ].map(t => (
                 <button key={t.id}
@@ -512,6 +514,15 @@ export default function Dashboard() {
                   <p className="ds-preview-label">Live preview</p>
                   <ProfileTemplate p={p}/>
                 </div>
+              </div>
+            )}
+
+            {/* ── CARD TAB ── */}
+            {tab === 'card' && (
+              <div className="dash-section">
+                <h2 className="dash-title">Business Card</h2>
+                <p className="ds-preview-hint">Download a print-ready visiting card with your profile details.</p>
+                <VisitingCard p={p}/>
               </div>
             )}
 
