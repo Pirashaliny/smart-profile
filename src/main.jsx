@@ -3,6 +3,10 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import React from 'react';
 import './style.css';
 
+// Apply saved theme before render to avoid flash
+const savedTheme = localStorage.getItem('sp_theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
 import Home          from './pages/Home';
 import Login         from './pages/Login';
 import Register      from './pages/Register';

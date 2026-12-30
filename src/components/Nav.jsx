@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { db } from '../supabase';
 import { FaWhatsapp, FaBars, FaTimes } from 'react-icons/fa';
 import LangSwitcher from './LangSwitcher';
+import ThemeToggle from './ThemeToggle';
 import useLang from '../useLang';
 import './Nav.css';
 
@@ -81,6 +82,7 @@ export default function Nav() {
               </>
             )}
             <LangSwitcher/>
+            <ThemeToggle/>
           </div>
 
           {/* Hamburger button (mobile) */}
@@ -109,7 +111,10 @@ export default function Nav() {
                 <Link to="/register" className="nav-mobile-link nav-mobile-primary">{t.getStarted}</Link>
               </>
             )}
-            <div style={{padding:'4px 8px'}}><LangSwitcher/></div>
+            <div style={{padding:'4px 8px', display:'flex', gap:'8px', alignItems:'center'}}>
+              <LangSwitcher/>
+              <ThemeToggle/>
+            </div>
           </div>
         )}
       </header>
