@@ -309,7 +309,7 @@ export default function Home() {
                   <a href="https://www.instagram.com/smartoffice1111" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
                     <FaInstagram size={15}/>
                   </a>
-                  <a href="https://www.facebook.com/smartpvtltd" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Facebook">
+                  <a href="https://www.facebook.com/profile.php?id=61593893646038" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Facebook">
                     <FaFacebook size={15}/>
                   </a>
                   <a href="https://wa.me/94789999786" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="WhatsApp">
