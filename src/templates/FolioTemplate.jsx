@@ -384,7 +384,7 @@ export default function FolioTemplate({ p }) {
         </div>
 
         <div className="folio-footer-bottom">
-          <span>© {new Date().getFullYear()} {d.name || 'Smart Profile'}. All Rights Reserved.</span>
+          <span>© {new Date().getFullYear()} {d.name || 'SmartFolio'}. All Rights Reserved.</span>
           <span className="folio-footer-heart" style={{ color: a }}>♥</span>
         </div>
       </footer>

@@ -15,6 +15,9 @@ import ResetPassword  from './pages/ResetPassword';
 import Dashboard     from './pages/Dashboard';
 import PublicProfile from './pages/PublicProfile';
 import Contact       from './pages/Contact';
+import NFC           from './pages/NFC';
+import Terms         from './pages/Terms';
+import Privacy       from './pages/Privacy';
 import AdminLogin    from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 
@@ -51,6 +54,9 @@ createRoot(document.getElementById('root')).render(
         <Route path="/reset-password"    element={<ResetPassword />} />
         <Route path="/dashboard"         element={<Dashboard />} />
         <Route path="/contact"           element={<Contact />} />
+        <Route path="/nfc"               element={<NFC />} />
+        <Route path="/terms"             element={<Terms />} />
+        <Route path="/privacy"           element={<Privacy />} />
         <Route path="/admin"             element={<AdminLogin />} />
         <Route path="/admin/dashboard"   element={<AdminDashboard />} />
         <Route path="/:username"         element={<PublicProfile />} />

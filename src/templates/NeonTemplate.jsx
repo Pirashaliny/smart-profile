@@ -117,7 +117,7 @@ export default function NeonTemplate({ p }) {
 
       {/* Footer */}
       <div className="neon-footer" style={{ borderTopColor: `${a}30` }}>
-        <span style={{ color: `${a}60` }}>END_OF_FILE // {d.name || 'Smart Profile'}</span>
+        <span style={{ color: `${a}60` }}>END_OF_FILE // {d.name || 'SmartFolio'}</span>
       </div>
     </div>
   );

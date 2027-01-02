@@ -430,7 +430,7 @@ export default function DevTemplate({ p }) {
           </div>
         </div>
         <p className="dev-footer-copy">
-          © {new Date().getFullYear()} {d.name || 'Smart Profile'}. All Rights Reserved.
+          © {new Date().getFullYear()} {d.name || 'SmartFolio'}. All Rights Reserved.
         </p>
       </footer>
     </div>

@@ -143,7 +143,7 @@ export default function RetroTemplate({ p }) {
       {/* Footer */}
       <div className="retro-footer" style={{ borderTopColor: `${a}40`, background: `${a}08` }}>
         <span style={{ color: a }}>★</span>
-        <span style={{ color: '#888' }}>{d.name || 'Smart Profile'} · {new Date().getFullYear()}</span>
+        <span style={{ color: '#888' }}>{d.name || 'SmartFolio'} · {new Date().getFullYear()}</span>
         <span style={{ color: a }}>★</span>
       </div>
     </div>

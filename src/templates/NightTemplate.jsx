@@ -137,7 +137,7 @@ export default function NightTemplate({ p }) {
 
       <div className="night-footer">
         <span style={{ color: a }}>✦</span>
-        <span style={{ color: 'rgba(163,169,204,.5)', fontSize: 11 }}>{d.name || 'Smart Profile'} · {new Date().getFullYear()}</span>
+        <span style={{ color: 'rgba(163,169,204,.5)', fontSize: 11 }}>{d.name || 'SmartFolio'} · {new Date().getFullYear()}</span>
         <span style={{ color: b }}>✦</span>
       </div>
     </div>

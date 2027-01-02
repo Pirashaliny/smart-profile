@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../supabase';
 import Nav from '../components/Nav';
+import useLang from '../useLang';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import './Auth.css';
 
 export default function Login() {
   const navigate = useNavigate();
+  const t = useLang();
   const [fields, setFields] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [msg, setMsg] = useState('');
@@ -61,12 +63,12 @@ export default function Login() {
           <div className="auth-logo">
             <img src="smartfolio-logo.png" alt="SmartFolio" className="auth-brand-logo"/>
           </div>
-          <h1 className="auth-title">Welcome back</h1>
-          <p className="auth-sub">Sign in to your account</p>
+          <h1 className="auth-title">{t.welcomeBack}</h1>
+          <p className="auth-sub">{t.signInSub}</p>
 
           <form onSubmit={submit} noValidate>
             <div className="field">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">{t.email}</label>
               <input
                 id="email" type="email" placeholder="you@example.com"
                 value={fields.email} onChange={e => set('email', e.target.value)}
@@ -76,7 +78,7 @@ export default function Login() {
             </div>
 
             <div className="field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">{t.password}</label>
               <div className="pw-wrap">
                 <input
                   id="password" type={showPw ? 'text' : 'password'} placeholder="••••••••"
@@ -91,7 +93,7 @@ export default function Login() {
             </div>
 
             <div className="auth-forgot">
-              <Link to="/forgot-password">Forgot password?</Link>
+              <Link to="/forgot-password">{t.forgotPw}</Link>
             </div>
 
             {msg && <p className="auth-err" role="alert">{msg}</p>}
@@ -106,12 +108,12 @@ export default function Login() {
             )}
 
             <button type="submit" className="btn btn-primary w-full auth-submit" disabled={loading}>
-              {loading ? 'Signing in…' : 'Sign in'}
+              {loading ? t.signingIn : t.signIn}
             </button>
           </form>
 
           <p className="auth-switch">
-            Don't have an account? <Link to="/register">Create one free</Link>
+            {t.noAccount} <Link to="/register">{t.createFree}</Link>
           </p>
         </div>
       </div>

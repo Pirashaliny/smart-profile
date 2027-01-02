@@ -22,7 +22,7 @@ export default function MagazineTemplate({ p }) {
     <div className="mag-tpl" style={{ '--ma': a, '--mb': b }}>
       {/* Top editorial bar */}
       <div className="mag-topbar" style={{ background: '#111', color: '#fff' }}>
-        <span className="mag-vol">SMART PROFILE</span>
+        <span className="mag-vol">SMARTFOLIO</span>
         <span className="mag-issue">{d.position || 'PROFESSIONAL'}</span>
         <span className="mag-year">{new Date().getFullYear()}</span>
       </div>
@@ -140,7 +140,7 @@ export default function MagazineTemplate({ p }) {
 
       <div className="mag-footer" style={{ background: '#111' }}>
         {d.email && <a href={`mailto:${d.email}`} className="mag-hire-btn" style={{ background: a, color: '#fff' }}>Hire Me →</a>}
-        <span style={{ color: '#666', fontSize: 11 }}>{d.name || 'Smart Profile'} · © {new Date().getFullYear()}</span>
+        <span style={{ color: '#666', fontSize: 11 }}>{d.name || 'SmartFolio'} · © {new Date().getFullYear()}</span>
       </div>
     </div>
   );

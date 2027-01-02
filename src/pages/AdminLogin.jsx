@@ -74,7 +74,7 @@ export default function AdminLogin() {
             <div className="adml-right-logo">
               <FaShieldAlt size={18} color="#6c63ff"/>
             </div>
-            <span className="adml-right-brand">SmartProfile</span>
+            <span className="adml-right-brand">SmartFolio</span>
           </div>
           <h1 className="adml-title">Welcome back</h1>
           <p className="adml-sub">Sign in to your admin account</p>

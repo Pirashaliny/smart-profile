@@ -36,10 +36,13 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    // Opens default mail client with pre-filled content
-    const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
-    window.open(mailto, '_blank');
-    setTimeout(() => { setLoading(false); setSent(true); }, 600);
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nSubject: ${form.subject}\n\nMessage:\n${form.message}`;
+    const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent('[SmartFolio] ' + form.subject)}&body=${encodeURIComponent(body)}`;
+    // Try to open mail client
+    const a = document.createElement('a');
+    a.href = mailto;
+    a.click();
+    setTimeout(() => { setLoading(false); setSent(true); }, 800);
   }
 
   return (
@@ -209,8 +212,9 @@ export default function Contact() {
                 {sent ? (
                   <div className="contact-sent">
                     <div className="contact-sent-icon">✉️</div>
-                    <h3>Message ready!</h3>
-                    <p>Your email client opened with the message pre-filled. Send it to reach us at <strong>{COMPANY.email}</strong></p>
+                    <h3>✅ Message sent!</h3>
+                    <p>Your email app opened with the message pre-filled. Please click <strong>Send</strong> in your email app to reach us at <strong>{COMPANY.email}</strong></p>
+                    <p style={{marginTop:8,fontSize:13,color:'var(--muted)'}}>No email app? Write directly to <a href={`mailto:${COMPANY.email}`} style={{color:'var(--accent)'}}>{COMPANY.email}</a></p>
                     <button className="btn btn-primary" onClick={() => setSent(false)}>
                       Send another
                     </button>

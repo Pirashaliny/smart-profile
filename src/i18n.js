@@ -54,7 +54,7 @@ export const T = {
     featuresTxt: 'Features',
     madeWith:    'Made with ❤️ in Sri Lanka',
     getStartedFree: 'Get started free',
-    ctaDesc:     'Create your smart profile today. No credit card needed.',
+    ctaDesc:     'Create your SmartFolio today. No credit card needed.',
     createProfile: 'Create my profile →',
 
     // Auth

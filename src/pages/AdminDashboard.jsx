@@ -129,7 +129,7 @@ export default function AdminDashboard() {
             <FaShieldAlt size={18} color="#fff"/>
           </div>
           <div>
-            <p className="adm-logo-title">SmartProfile</p>
+            <p className="adm-logo-title">SmartFolio</p>
             <p className="adm-logo-sub">Admin Console</p>
           </div>
         </div>

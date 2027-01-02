@@ -45,7 +45,7 @@ function PhoneMockup() {
       <div className="phone3d" ref={ref}>
         <img
           src="hero-phone.png"
-          alt="Smart Profile app on phone"
+          alt="SmartFolio app on phone"
           className="hero-phone-img"
           draggable={false}
         />
@@ -105,7 +105,7 @@ function BentoGrid() {
       </div>
       <div className="bento-card bento-link glass-sm">
         <div className="bento-link-url">
-          <span className="url-prefix">smartprofile.lk/</span>
+          <span className="url-prefix">smartfolio.lk/</span>
           <span className="url-name text-gradient">yourname</span>
         </div>
         <h3>Permanent link</h3>
@@ -331,6 +331,7 @@ export default function Home() {
                 <Link to="/">{t.home}</Link>
                 <Link to="/register">{t.getStarted}</Link>
                 <Link to="/login">{t.login}</Link>
+                <Link to="/nfc">NFC Card</Link>
                 <Link to="/contact">{t.contactUs}</Link>
               </div>
               <div className="footer-nav-col">
@@ -347,7 +348,11 @@ export default function Home() {
               </div>
             </div>
             <div className="footer-bottom">
-              <span>© {new Date().getFullYear()} Smart Profile. All rights reserved.</span>
+              <span>© {new Date().getFullYear()} SmartFolio. All rights reserved.</span>
+              <div style={{display:'flex',gap:16}}>
+                <Link to="/terms" style={{color:'var(--muted)',fontSize:12}}>Terms</Link>
+                <Link to="/privacy" style={{color:'var(--muted)',fontSize:12}}>Privacy</Link>
+              </div>
             </div>
           </div>
         </div>

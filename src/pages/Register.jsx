@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { db, appUrl } from '../supabase';
 import Nav from '../components/Nav';
+import useLang from '../useLang';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import './Auth.css';
 
@@ -20,6 +21,7 @@ function validate(f) {
 
 export default function Register() {
   const navigate = useNavigate();
+  const t = useLang();
   const [fields, setFields] = useState({ email: '', password: '', confirm: '' });
   const [errors, setErrors] = useState({});
   const [msg, setMsg] = useState('');
@@ -76,12 +78,12 @@ export default function Register() {
           <div className="auth-logo">
             <img src="smartfolio-logo.png" alt="SmartFolio" className="auth-brand-logo"/>
           </div>
-          <h1 className="auth-title">Create your profile</h1>
-          <p className="auth-sub">Free to start, no credit card needed</p>
+          <h1 className="auth-title">{t.createProfile2}</h1>
+          <p className="auth-sub">{t.registerSub}</p>
 
           <form onSubmit={submit} noValidate>
             <div className="field">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">{t.email}</label>
               <input
                 id="email" type="email" placeholder="you@example.com"
                 value={fields.email} onChange={e => set('email', e.target.value)}
@@ -91,7 +93,7 @@ export default function Register() {
             </div>
 
             <div className="field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">{t.password}</label>
               <div className="pw-wrap">
                 <input
                   id="password" type={showPw ? 'text' : 'password'} placeholder="8+ characters, letters and numbers"
@@ -106,7 +108,7 @@ export default function Register() {
             </div>
 
             <div className="field">
-              <label htmlFor="confirm">Confirm password</label>
+              <label htmlFor="confirm">{t.confirmPw}</label>
               <div className="pw-wrap">
                 <input
                   id="confirm" type={showCon ? 'text' : 'password'} placeholder="Repeat your password"
@@ -123,12 +125,12 @@ export default function Register() {
             {msg && <p className="auth-err" role="alert">{msg}</p>}
 
             <button type="submit" className="btn btn-primary w-full auth-submit" disabled={loading}>
-              {loading ? 'Creating account…' : 'Create free account'}
+              {loading ? t.creatingAcc : t.createAcc}
             </button>
           </form>
 
           <p className="auth-switch">
-            Already have an account? <Link to="/login">Sign in</Link>
+            {t.haveAccount} <Link to="/login">{t.signIn}</Link>
           </p>
         </div>
       </div>

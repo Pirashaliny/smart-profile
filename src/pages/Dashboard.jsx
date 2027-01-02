@@ -6,6 +6,7 @@ import ProfileTemplate, { TEMPLATES, THEMES } from '../templates/index';
 import { readCV } from '../cv';
 import Nav from '../components/Nav';
 import VisitingCard from '../VisitingCard';
+import useLang from '../useLang';
 import { FaEye, FaCopy, FaDownload, FaCheck } from 'react-icons/fa';
 import './Dashboard.css';
 
@@ -46,6 +47,7 @@ function validate(p) {
 
 export default function Dashboard() {
   const navigate   = useNavigate();
+  const t          = useLang();
   const [p, setP]  = useState(null);
   const [tab, setTab] = useState('details');
   const [errors, setErrors] = useState({});
@@ -216,9 +218,18 @@ export default function Dashboard() {
 
   /* ── Delete ── */
   async function deleteProfile() {
-    if (!window.confirm('Delete your profile permanently?')) return;
+    if (!window.confirm('Delete your profile and account permanently? This cannot be undone.')) return;
+    // 1. Delete storage photos for this user
+    const { data: files } = await db.storage.from('media').list(p.id);
+    if (files?.length) {
+      const paths = files.map(f => `${p.id}/${f.name}`);
+      await db.storage.from('media').remove(paths);
+    }
+    // 2. Delete portfolio (cascades to auth.users via FK on delete cascade)
     const { error } = await db.from('portfolios').delete().eq('id', p.id);
     if (error) { flash(error.message, 'error'); return; }
+    // 3. Sign out
+    await db.auth.signOut();
     navigate('/');
   }
 
@@ -285,7 +296,7 @@ export default function Dashboard() {
                 </p>
                 {p.published && p.username && (
                   <p className="ds-views">
-                    <FaEye size={11}/> {p.views ?? 0} views
+                    <FaEye size={11}/> {p.views ?? 0} {t.views}
                   </p>
                 )}
               </div>
@@ -298,7 +309,7 @@ export default function Dashboard() {
               return (
                 <div className="ds-completion">
                   <div className="ds-completion-top">
-                    <span>Profile completion</span>
+                    <span>{t.profileCompletion}</span>
                     <span style={{ color }}>{pct}%</span>
                   </div>
                   <div className="ds-completion-bar">
@@ -308,13 +319,20 @@ export default function Dashboard() {
               );
             })()}
 
+            {/* Trial notice */}
+            {p && !p.published && (
+              <div className="ds-trial-notice">
+                🎉 <strong>6 months free</strong> — Publish your profile to activate
+              </div>
+            )}
+
             {/* Tab nav */}
             <nav className="ds-nav">
               {[
-                { id: 'details', label: 'Details',  icon: '📝' },
-                { id: 'design',  label: 'Design',   icon: '🎨' },
-                { id: 'card',    label: 'Biz Card',  icon: '💳' },
-                { id: 'preview', label: 'Preview',  icon: '👁' },
+                { id: 'details', label: t.yourDetails, icon: '📝' },
+                { id: 'design',  label: t.design,      icon: '🎨' },
+                { id: 'card',    label: 'Biz Card',    icon: '💳' },
+                { id: 'preview', label: t.preview,     icon: '👁' },
               ].map(t => (
                 <button key={t.id}
                   className={`ds-tab${tab === t.id ? ' active' : ''}`}
@@ -328,10 +346,10 @@ export default function Dashboard() {
             {/* Actions */}
             <div className="ds-actions">
               <button className="btn btn-primary" style={{width:'100%'}} onClick={() => save(true)} disabled={saving}>
-                {saving ? 'Saving…' : p.published ? '✓ Update & publish' : 'Publish'}
+                {saving ? 'Saving…' : p.published ? '✓ Update & publish' : t.publish}
               </button>
               <button className="btn" style={{width:'100%'}} onClick={() => save(false)} disabled={saving}>
-                {p.published ? 'Unpublish' : 'Save draft'}
+                {p.published ? t.unpublish : t.saveDraft}
               </button>
               {p.published && p.username && (
                 <>
@@ -340,7 +358,7 @@ export default function Dashboard() {
                     View profile →
                   </a>
                   <button className="btn btn-ghost" style={{width:'100%'}} onClick={copyLink}>
-                    {copied ? <><FaCheck size={12}/> Copied!</> : <><FaCopy size={12}/> Copy link</>}
+                    {copied ? <><FaCheck size={12}/> {t.copied}</> : <><FaCopy size={12}/> {t.copyLink}</>}
                   </button>
                 </>
               )}
@@ -356,18 +374,18 @@ export default function Dashboard() {
               <div className="ds-qr-block">
                 <img src={qr} alt="QR" width="150" height="150"/>
                 <button className="btn btn-sm" style={{width:'100%'}} onClick={downloadQr}>
-                  <FaDownload size={11}/> Download QR
+                  <FaDownload size={11}/> {t.downloadQr}
                 </button>
                 <a href={`https://wa.me/?text=${encodeURIComponent('My profile: '+appUrl(p.username))}`}
                   target="_blank" rel="noopener noreferrer" className="btn btn-sm" style={{width:'100%',textAlign:'center'}}>
-                  Share on WhatsApp
+                  {t.shareWa}
                 </a>
               </div>
             )}
 
             {/* Danger */}
             <div className="ds-danger">
-              <button className="btn btn-danger btn-sm" onClick={deleteProfile}>Delete</button>
+              <button className="btn btn-danger btn-sm" onClick={deleteProfile}>{t.deleteProfile}</button>
               <button className="btn btn-sm" onClick={logout}>Logout</button>
             </div>
 
@@ -379,7 +397,7 @@ export default function Dashboard() {
             {/* ── DETAILS TAB ── */}
             {tab === 'details' && (
               <div className="dash-section">
-                <h2 className="dash-title">Your details</h2>
+                <h2 className="dash-title">{t.yourDetails}</h2>
 
                 {/* CV upload */}
                 <div className="ds-cv-box glass">
@@ -558,7 +576,7 @@ export default function Dashboard() {
             {/* ── PREVIEW TAB ── */}
             {tab === 'preview' && (
               <div className="dash-section">
-                <h2 className="dash-title">Preview</h2>
+                <h2 className="dash-title">{t.preview}</h2>
                 <p className="ds-preview-hint">This is exactly how your public profile looks.</p>
                 <div style={{display:'flex',justifyContent:'center'}}>
                   <ProfileTemplate p={p} isOwner={true}/>

@@ -21,6 +21,19 @@ export default function PublicProfile() {
         .eq('published', true)
         .maybeSingle();
       setP(data);
+      if (data) {
+        // Update page title and OG for WhatsApp share
+        document.title = `${data.data?.name || 'SmartFolio'} — SmartFolio`;
+        // Update og:title
+        let ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', `${data.data?.name || 'SmartFolio'} — SmartFolio`);
+        // Update og:image
+        let ogImg = document.querySelector('meta[property="og:image"]');
+        if (ogImg && data.data?.photo) ogImg.setAttribute('content', data.data.photo);
+        // Update og:description
+        let ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc && data.data?.position) ogDesc.setAttribute('content', `${data.data.position}${data.data?.company ? ' at ' + data.data.company : ''}`);
+      }
       if (data && counted.current !== username) {
         counted.current = username;
         await db.rpc('increment_views', { u: username });
