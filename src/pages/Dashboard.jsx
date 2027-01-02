@@ -27,7 +27,7 @@ const FIELDS = [
   { k: 'services',  label: 'Services (comma separated)', req: false, type: 'text' },
 ];
 
-const RESERVED_NAMES = ['login','register','dashboard','contact','admin','reset-password','forgot-password','home','about','help','support','settings','profile','404','terms','privacy'];
+const RESERVED_NAMES = ['login','register','dashboard','contact','admin','reset-password','forgot-password','home','about','help','support','settings','profile','404','terms','privacy','nfc'];
 
 function validate(p) {
   const e = {};

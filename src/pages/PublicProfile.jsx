@@ -4,7 +4,7 @@ import { db } from '../supabase';
 import ProfileTemplate from '../templates/index';
 import './PublicProfile.css';
 
-const RESERVED = ['login','register','dashboard','contact','admin','reset-password','forgot-password'];
+const RESERVED = ['login','register','dashboard','contact','admin','reset-password','forgot-password','nfc','terms','privacy'];
 
 export default function PublicProfile() {
   const { username } = useParams();
@@ -21,6 +21,7 @@ export default function PublicProfile() {
         .eq('published', true)
         .maybeSingle();
       setP(data);
+
       if (data) {
         // Update page title and OG for WhatsApp share
         document.title = `${data.data?.name || 'SmartFolio'} — SmartFolio`;
@@ -41,6 +42,19 @@ export default function PublicProfile() {
     }
     load();
   }, [username]);
+
+  /* Restore default title/meta when leaving a public profile */
+  useEffect(() => {
+    const defaultTitle = document.title;
+    const ogTags = ['og:title','og:description','og:image'].map(prop => ({
+      el: document.querySelector(`meta[property="${prop}"]`),
+      content: document.querySelector(`meta[property="${prop}"]`)?.getAttribute('content'),
+    }));
+    return () => {
+      document.title = defaultTitle;
+      ogTags.forEach(({ el, content }) => { if (el && content) el.setAttribute('content', content); });
+    };
+  }, []);
 
   if (p === undefined) {
     return (
