@@ -20,7 +20,14 @@ export default function AdminLogin() {
     setLoading(true);
     setError('');
 
-    // 1. Sign in via Supabase Auth
+    // 1. Check email matches admin email from env
+    if (!ADMIN_EMAIL || fields.email.trim().toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      setError('Access denied.');
+      setLoading(false);
+      return;
+    }
+
+    // 2. Sign in via Supabase Auth
     const { data: authData, error: authError } = await db.auth.signInWithPassword({
       email:    fields.email,
       password: fields.password,
@@ -32,22 +39,8 @@ export default function AdminLogin() {
       return;
     }
 
-    // 2. Check admin role in user_metadata
-    const role = authData.user?.user_metadata?.role;
-    if (role !== 'admin') {
-      await db.auth.signOut();
-      setError('Access denied. Admin only.');
-      setLoading(false);
-      return;
-    }
-
-    // 3. Also verify email matches env-configured admin email (extra guard)
-    if (ADMIN_EMAIL && authData.user.email !== ADMIN_EMAIL) {
-      await db.auth.signOut();
-      setError('Access denied.');
-      setLoading(false);
-      return;
-    }
+    // 3. Sign out from normal session (admin uses sessionStorage only)
+    await db.auth.signOut();
 
     sessionStorage.setItem('sp_admin', '1');
     navigate('/admin/dashboard');
