@@ -20,8 +20,8 @@ export const THEMES = [
   { key: 'white', label: 'White', colors: ['#ffffff', '#b9c0e0'] },
 ];
 
-export default function ProfileTemplate({ p }) {
+export default function ProfileTemplate({ p, isOwner = false }) {
   const tpl = TEMPLATES[p.template] || TEMPLATES.dev;
   const Component = tpl.component;
-  return <Component p={p} />;
+  return <Component p={p} isOwner={isOwner} />;
 }

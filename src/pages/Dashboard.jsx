@@ -26,13 +26,16 @@ const FIELDS = [
   { k: 'services',  label: 'Services (comma separated)', req: false, type: 'text' },
 ];
 
+const RESERVED_NAMES = ['login','register','dashboard','contact','admin','reset-password','forgot-password','home','about','help','support','settings','profile','404','terms','privacy'];
+
 function validate(p) {
   const e = {};
   const d = p.data || {};
   const digits = v => (v || '').replace(/\D/g, '').length;
-  if (!d.name || d.name.trim().length < 2) e.name = 'Full name required.';
+  if (!d.name || d.name.trim().length < 3) e.name = 'Full name must be at least 3 characters.';
   if (!d.position || !d.position.trim())   e.position = 'Position required.';
   if (!/^[a-z0-9-]{3,30}$/.test(p.username || '')) e.username = 'Link: 3–30 chars, letters/numbers/dashes only.';
+  if (RESERVED_NAMES.includes(p.username || '')) e.username = 'That link name is reserved.';
   if (d.phone    && (digits(d.phone)    < 9 || digits(d.phone)    > 15)) e.phone    = '9–15 digits.';
   if (d.whatsapp && (digits(d.whatsapp) < 9 || digits(d.whatsapp) > 15)) e.whatsapp = '9–15 digits.';
   if (d.email    && !/^\S+@\S+\.\S+$/.test(d.email))    e.email    = 'Invalid email.';
@@ -72,6 +75,15 @@ export default function Dashboard() {
       .then(url => setQr(url));
   }, [p?.username, p?.published]);
 
+  /* ── Persist card style chosen in the design/preview picker ── */
+  useEffect(() => {
+    function onCardStyle(e) {
+      setP(prev => prev ? { ...prev, data: { ...prev.data, cardStyle: e.detail } } : prev);
+    }
+    window.addEventListener('cardStyleChange', onCardStyle);
+    return () => window.removeEventListener('cardStyleChange', onCardStyle);
+  }, []);
+
   function flash(text, type = 'ok') {
     setMsg({ text, type });
     if (type === 'ok') setTimeout(() => setMsg({ text: '', type: '' }), 5000);
@@ -87,9 +99,14 @@ export default function Dashboard() {
       setNameCheck({ status: clean.length >= 3 ? 'invalid' : 'idle' });
       return;
     }
+    // Check reserved names
+    if (RESERVED_NAMES.includes(clean)) {
+      setNameCheck({ status: 'taken' });
+      return;
+    }
     setNameCheck({ status: 'checking' });
     nameCheckTimer.current = setTimeout(async () => {
-      // Check all usernames including drafts — select without published filter
+      // Check ALL usernames including drafts
       const { data } = await db.from('portfolios')
         .select('id, username')
         .eq('username', clean)
@@ -512,7 +529,7 @@ export default function Dashboard() {
 
                 <div className="ds-live-preview glass">
                   <p className="ds-preview-label">Live preview</p>
-                  <ProfileTemplate p={p}/>
+                  <ProfileTemplate p={p} isOwner={true}/>
                 </div>
               </div>
             )}
@@ -544,7 +561,7 @@ export default function Dashboard() {
                 <h2 className="dash-title">Preview</h2>
                 <p className="ds-preview-hint">This is exactly how your public profile looks.</p>
                 <div style={{display:'flex',justifyContent:'center'}}>
-                  <ProfileTemplate p={p}/>
+                  <ProfileTemplate p={p} isOwner={true}/>
                 </div>
               </div>
             )}

@@ -14,19 +14,19 @@ export default function PublicProfile() {
   if (RESERVED.includes(username)) return <Navigate to="/" replace />;
 
   useEffect(() => {
-    db.from('portfolios')
-      .select('*')
-      .eq('username', username)
-      .eq('published', true)
-      .maybeSingle()
-      .then(({ data }) => {
-        setP(data);
-        // Increment view count once per username per mount
-        if (data && counted.current !== username) {
-          counted.current = username;
-          db.rpc('increment_views', { u: username }).catch(() => {});
-        }
-      });
+    async function load() {
+      const { data } = await db.from('portfolios')
+        .select('*')
+        .eq('username', username)
+        .eq('published', true)
+        .maybeSingle();
+      setP(data);
+      if (data && counted.current !== username) {
+        counted.current = username;
+        await db.rpc('increment_views', { u: username });
+      }
+    }
+    load();
   }, [username]);
 
   if (p === undefined) {

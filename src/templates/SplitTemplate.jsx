@@ -38,14 +38,19 @@ export default function SplitTemplate({ p }) {
           <div className="split-divider" style={{ background: `linear-gradient(to right, transparent, ${a}60, transparent)` }}/>
 
           <div className="split-contact-list">
-            {links.map(({ label, href }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-                className="split-contact-item">
-                <span className="split-contact-dash" style={{ background: a }}/>
-                <span>{label}</span>
-                <span className="split-contact-arr" style={{ color: a }}>›</span>
-              </a>
-            ))}
+            {links.map(({ label, href }) => {
+              const IconComp = ICON_MAP[label] || ICON_MAP['Google Review'];
+              return (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                  className="split-contact-item">
+                  <span className="split-contact-icon" style={{ background: `${a}20`, color: a }}>
+                    {IconComp ? <IconComp size={14} color={a}/> : null}
+                  </span>
+                  <span>{label}</span>
+                  <span className="split-contact-arr" style={{ color: a }}>›</span>
+                </a>
+              );
+            })}
           </div>
 
           <button className="split-save-btn" onClick={() => saveContact(d)}

@@ -175,11 +175,18 @@ function StyleLuxury({ d, a, b }) {
           Save Contact ↓
         </button>
         <div className="cl-links">
-          {links(d).filter(x=>x.label!=='Save Contact').map(item=>(
-            <a key={item.label} className="cl-link" href={item.href||'#'} target="_blank" rel="noopener noreferrer" style={{borderColor:`${a}25`}}>
-              <span style={{color:a}}>{item.icon}</span> {item.label}
-            </a>
-          ))}
+          {links(d).filter(x=>x.label!=='Save Contact').map(item=>{
+            const IconComp = ICON_MAP[item.label];
+            return (
+              <a key={item.label} className="cl-link" href={item.href||'#'} target="_blank" rel="noopener noreferrer" style={{borderColor:`${a}25`}}>
+                <span className="cl-link-icon" style={{background:`${a}20`,color:a}}>
+                  {IconComp ? <IconComp size={16} color={a}/> : null}
+                </span>
+                <span>{item.label}</span>
+                <span style={{color:a,marginLeft:'auto'}}>›</span>
+              </a>
+            );
+          })}
         </div>
         <Tags text={d.skills} color={a}/>
         <Projects d={d} a={a}/>
@@ -252,13 +259,18 @@ function StyleSplit({ d, a, b }) {
       <div className="cs-right">
         {d.about && <p className="cs-about">{d.about}</p>}
         <div className="cs-links">
-          {links(d).filter(x=>x.label!=='Save Contact').map(item=>(
-            <a key={item.label} href={item.href||'#'} target="_blank" rel="noopener noreferrer" className="cs-link" style={{borderColor:`${a}25`}}>
-              <span className="cs-link-icon" style={{background:`${a}18`,color:a}}>{item.icon}</span>
-              <span>{item.label}</span>
-              <span style={{color:a,marginLeft:'auto'}}>›</span>
-            </a>
-          ))}
+          {links(d).filter(x=>x.label!=='Save Contact').map(item=>{
+            const IconComp = ICON_MAP[item.label];
+            return (
+              <a key={item.label} href={item.href||'#'} target="_blank" rel="noopener noreferrer" className="cs-link" style={{borderColor:`${a}25`}}>
+                <span className="cs-link-icon" style={{background:`${a}18`,color:a}}>
+                  {IconComp ? <IconComp size={16} color={a}/> : null}
+                </span>
+                <span>{item.label}</span>
+                <span style={{color:a,marginLeft:'auto'}}>›</span>
+              </a>
+            );
+          })}
         </div>
         <Tags text={d.skills} color={a}/>
         <Projects d={d} a={a}/>
@@ -278,26 +290,39 @@ const STYLES = [
   { id:5, label:'Split',   emoji:'◧',  Comp: StyleSplit },
 ];
 
-export default function CardTemplate({ p }) {
+export default function CardTemplate({ p, isOwner = false }) {
   const d = p.data || {};
   const { a, b } = THEME_COLORS[p.theme] || THEME_COLORS.blue;
-  const [active, setActive] = useState(1);
+  const savedStyle = d.cardStyle || 1;
+  const [active, setActive] = useState(savedStyle);
+
+  // When owner changes style, save it to data
+  function pickStyle(id) {
+    setActive(id);
+    // Signal parent to save cardStyle - we update p.data.cardStyle via custom event
+    if (isOwner) {
+      window.dispatchEvent(new CustomEvent('cardStyleChange', { detail: id }));
+    }
+  }
+
   const { Comp } = STYLES.find(s=>s.id===active)||STYLES[0];
 
   return (
     <div className="card-tpl-outer">
-      {/* Style picker */}
-      <div className="cv-picker">
-        {STYLES.map(s=>(
-          <button key={s.id}
-            className={`cv-btn${active===s.id?' cv-active':''}`}
-            style={active===s.id?{borderColor:a,color:a,background:`${a}18`}:{}}
-            onClick={()=>setActive(s.id)}>
-            <span>{s.emoji}</span>
-            <span>{s.label}</span>
-          </button>
-        ))}
-      </div>
+      {/* Style picker — owner only */}
+      {isOwner && (
+        <div className="cv-picker">
+          {STYLES.map(s=>(
+            <button key={s.id}
+              className={`cv-btn${active===s.id?' cv-active':''}`}
+              style={active===s.id?{borderColor:a,color:a,background:`${a}18`}:{}}
+              onClick={()=>pickStyle(s.id)}>
+              <span>{s.emoji}</span>
+              <span>{s.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <Comp d={d} a={a} b={b}/>
     </div>
   );
