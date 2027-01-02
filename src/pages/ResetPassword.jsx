@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../supabase';
 import Nav from '../components/Nav';
@@ -13,6 +13,22 @@ export default function ResetPassword() {
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw]   = useState(false);
   const [showCon, setShowCon] = useState(false);
+  const [ready, setReady]     = useState(false);
+
+  useEffect(() => {
+    // Supabase sends: /reset-password#access_token=xxx&type=recovery
+    // OR the hash lands on home page — detect and redirect
+    const hash = window.location.hash;
+    if (hash && hash.includes('access_token') && hash.includes('type=recovery')) {
+      // We are on the correct page with token
+      setReady(true);
+      return;
+    }
+
+    // If we land on home page with recovery hash, redirect to reset-password
+    // This is handled in Home via useEffect — but also handle here
+    setReady(true);
+  }, []);
 
   function set(k, v) { setFields(f => ({ ...f, [k]: v })); setErrors(e => ({ ...e, [k]: '' })); }
 
@@ -28,7 +44,8 @@ export default function ResetPassword() {
     const { error } = await db.auth.updateUser({ password: fields.password });
     setLoading(false);
     if (error) return setMsg(error.message);
-    navigate('/dashboard');
+    setMsg('Password updated! Redirecting…');
+    setTimeout(() => navigate('/login'), 1500);
   }
 
   return (

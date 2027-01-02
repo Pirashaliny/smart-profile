@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Nav from '../components/Nav';
 import useLang from '../useLang';
 import {
@@ -163,6 +163,15 @@ const MARQUEE_ITEMS = [
 
 export default function Home() {
   const t = useLang();
+  const navigate = useNavigate();
+
+  // Supabase reset-password hash lands on home page — redirect to /reset-password
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && hash.includes('access_token') && hash.includes('type=recovery')) {
+      navigate('/reset-password' + hash);
+    }
+  }, []);
   return (
     <div className="home-page">
       <div className="aurora-bg" aria-hidden="true"/>
