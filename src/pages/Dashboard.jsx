@@ -55,8 +55,9 @@ export default function Dashboard() {
   const [qr, setQr]         = useState('');
   const [saving, setSaving] = useState(false);
   const [cvBusy, setCvBusy] = useState(false);
-  const [nameCheck, setNameCheck] = useState({ status: 'idle' }); // idle|checking|free|taken|invalid
+  const [nameCheck, setNameCheck] = useState({ status: 'idle' });
   const [copied, setCopied]       = useState(false);
+  const [originalUsername, setOriginalUsername] = useState('');
   const nameCheckTimer = useRef(null);
 
   /* ── Load profile ── */
@@ -66,7 +67,12 @@ export default function Dashboard() {
       const id = session.user.id;
       const { data, error } = await db.from('portfolios').select('*').eq('id', id).maybeSingle();
       if (error) { flash(error.message, 'error'); return; }
-      setP(data || { id, username: '', data: {}, template: 'card', theme: 'blue', published: false });
+      const profile = data || { id, username: '', data: {}, template: 'card', theme: 'blue', published: false };
+      setP(profile);
+      // Store the original published username — once published, this locks
+      if (profile.published && profile.username) {
+        setOriginalUsername(profile.username);
+      }
     });
   }, []);
 
@@ -93,6 +99,8 @@ export default function Dashboard() {
 
   /* ── Username availability check (debounced) ── */
   function handleUsernameChange(val) {
+    // Lock username once published
+    if (originalUsername) return;
     const clean = val.toLowerCase().replace(/[^a-z0-9-]/g, '');
     setMeta('username', clean);
     setErrors(prev => ({ ...prev, username: '' }));
@@ -190,8 +198,16 @@ export default function Dashboard() {
       setTab('details');
       return;
     }
+
+    // Lock username once published — cannot change
+    if (originalUsername && p.username !== originalUsername) {
+      flash('Link name cannot be changed after publishing.', 'error');
+      setP(prev => ({ ...prev, username: originalUsername }));
+      return;
+    }
+
     setSaving(true);
-    // Explicit columns only — never overwrite views counter
+    const now = new Date().toISOString();
     const row = {
       id:        p.id,
       username:  p.username,
@@ -199,6 +215,8 @@ export default function Dashboard() {
       template:  p.template,
       theme:     p.theme,
       published: publish,
+      // Set trial_ends_at only on first publish
+      ...(publish && !originalUsername ? { trial_ends_at: new Date(Date.now() + 6*30*24*60*60*1000).toISOString() } : {}),
     };
     const { error } = await db.from('portfolios').upsert(row);
     setSaving(false);
@@ -207,9 +225,12 @@ export default function Dashboard() {
       return;
     }
     setP(prev => ({ ...prev, published: publish }));
+    // Lock username after first publish
+    if (publish && !originalUsername) {
+      setOriginalUsername(p.username);
+    }
     if (publish) {
-      const url = appUrl(p.username);
-      flash(`Live at ${url}`, 'ok');
+      flash(`Live at ${appUrl(p.username)}`, 'ok');
     } else {
       setQr('');
       flash('Saved as draft.', 'ok');
@@ -325,6 +346,14 @@ export default function Dashboard() {
                 🎉 <strong>6 months free</strong> — Publish your profile to activate
               </div>
             )}
+            {p && p.published && p.trial_ends_at && (
+              <div className="ds-trial-notice" style={{color: new Date(p.trial_ends_at) < new Date() ? '#ff8080' : '#4eff91', borderColor: new Date(p.trial_ends_at) < new Date() ? 'rgba(255,128,128,0.2)' : 'rgba(78,255,145,0.2)', background: new Date(p.trial_ends_at) < new Date() ? 'rgba(255,128,128,0.08)' : 'rgba(78,255,145,0.08)'}}>
+                {new Date(p.trial_ends_at) < new Date()
+                  ? '⚠️ Free trial expired'
+                  : `✅ Free until ${new Date(p.trial_ends_at).toLocaleDateString('en-GB', {month:'short',year:'numeric'})}`
+                }
+              </div>
+            )}
 
             {/* Tab nav */}
             <nav className="ds-nav">
@@ -415,15 +444,20 @@ export default function Dashboard() {
 
                 {/* Link name */}
                 <div className="ds-field">
-                  <label className="ds-label">Your link name <span className="ds-req">*</span></label>
+                  <label className="ds-label">
+                    Your link name <span className="ds-req">*</span>
+                    {originalUsername && <span style={{marginLeft:8,fontSize:11,color:'#ffd166',background:'rgba(255,209,102,0.1)',border:'1px solid rgba(255,209,102,0.25)',padding:'2px 8px',borderRadius:20}}>🔒 Locked after publish</span>}
+                  </label>
                   <input type="text" placeholder="yourname"
                     value={p.username}
                     onChange={e => handleUsernameChange(e.target.value)}
+                    disabled={!!originalUsername}
+                    style={originalUsername ? {opacity:0.6,cursor:'not-allowed'} : {}}
                     className={errors.username || nameCheck.status === 'taken' ? 'error' : nameCheck.status === 'free' ? 'success' : ''}/>
                   {/* Availability indicator */}
-                  {nameCheck.status === 'checking' && <span className="ds-name-check ds-checking">⏳ Checking…</span>}
-                  {nameCheck.status === 'free'     && <span className="ds-name-check ds-free">✓ Available</span>}
-                  {nameCheck.status === 'taken'    && <span className="ds-name-check ds-taken">✗ Already taken</span>}
+                  {!originalUsername && nameCheck.status === 'checking' && <span className="ds-name-check ds-checking">⏳ Checking…</span>}
+                  {!originalUsername && nameCheck.status === 'free'     && <span className="ds-name-check ds-free">✓ Available</span>}
+                  {!originalUsername && nameCheck.status === 'taken'    && <span className="ds-name-check ds-taken">✗ Already taken</span>}
                   {nameCheck.status === 'invalid'  && <span className="ds-name-check ds-taken">✗ 3–30 chars, letters/numbers/dashes only</span>}
                   {errors.username && <span className="ds-err">{errors.username}</span>}
                 </div>

@@ -4,7 +4,8 @@ create table portfolios(
  data jsonb not null default '{}' check (length(data->>'name')>=3 and pg_column_size(data)<50000),
  template text not null default 'card', theme text not null default 'blue',
  published boolean not null default false,
- views bigint not null default 0);
+ views bigint not null default 0,
+ trial_ends_at timestamptz);
 alter table portfolios enable row level security;
 create policy "read" on portfolios for select using (published or auth.uid()=id);
 create policy "insert own" on portfolios for insert with check (auth.uid()=id);
