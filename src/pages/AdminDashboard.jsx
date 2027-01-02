@@ -62,11 +62,22 @@ export default function AdminDashboard() {
   async function deleteUser(user) {
     if (!window.confirm(`Delete "${user.username}"? This cannot be undone.`)) return;
     setDeleting(user.id);
-    const { error } = await db.from('portfolios').delete().eq('id', user.id);
+
+    // Sign in as admin first to get auth context, then delete via auth.admin API
+    // Since we use anon key, we delete from portfolios first (cascades to auth.users via FK)
+    const { error: delError } = await db
+      .from('portfolios')
+      .delete()
+      .eq('id', user.id);
+
+    if (delError) {
+      setDeleting(null);
+      flash(`Delete failed: ${delError.message}`, 'error');
+      return;
+    }
+
     setDeleting(null);
-    if (error) { flash(error.message, 'error'); return; }
     setUsers(prev => prev.filter(u => u.id !== user.id));
-    // remove from seen too
     const updated = seenIds.filter(id => id !== user.id);
     setSeenIds(updated);
     localStorage.setItem(NOTIF_KEY, JSON.stringify(updated));

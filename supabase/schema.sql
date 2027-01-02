@@ -10,6 +10,10 @@ create policy "read" on portfolios for select using (published or auth.uid()=id)
 create policy "insert own" on portfolios for insert with check (auth.uid()=id);
 create policy "update own" on portfolios for update using (auth.uid()=id) with check (auth.uid()=id);
 create policy "delete own" on portfolios for delete using (auth.uid()=id);
+
+-- Admin can delete any portfolio (user must have role=admin in user_metadata)
+create policy "admin delete any" on portfolios for delete
+  using (auth.jwt()->>'role' = 'admin' or (auth.jwt()->'user_metadata'->>'role') = 'admin');
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
  values('media','media',true,5242880,'{image/png,image/jpeg,image/webp}');
 create policy "upload own" on storage.objects for insert to authenticated

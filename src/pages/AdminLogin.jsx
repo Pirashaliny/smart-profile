@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { db } from '../supabase';
 import { FaShieldAlt, FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 import './AdminLogin.css';
 
-const ADMIN_EMAIL    = 'admin@smartprofile.com';
-const ADMIN_PASSWORD = 'Admin@2025#SP';
+const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL;
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -15,18 +15,42 @@ export default function AdminLogin() {
 
   function set(k, v) { setFields(f => ({ ...f, [k]: v })); setError(''); }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      if (fields.email === ADMIN_EMAIL && fields.password === ADMIN_PASSWORD) {
-        sessionStorage.setItem('sp_admin', '1');
-        navigate('/admin/dashboard');
-      } else {
-        setError('Invalid email or password.');
-      }
+    setError('');
+
+    // 1. Sign in via Supabase Auth
+    const { data: authData, error: authError } = await db.auth.signInWithPassword({
+      email:    fields.email,
+      password: fields.password,
+    });
+
+    if (authError) {
+      setError('Invalid email or password.');
       setLoading(false);
-    }, 500);
+      return;
+    }
+
+    // 2. Check admin role in user_metadata
+    const role = authData.user?.user_metadata?.role;
+    if (role !== 'admin') {
+      await db.auth.signOut();
+      setError('Access denied. Admin only.');
+      setLoading(false);
+      return;
+    }
+
+    // 3. Also verify email matches env-configured admin email (extra guard)
+    if (ADMIN_EMAIL && authData.user.email !== ADMIN_EMAIL) {
+      await db.auth.signOut();
+      setError('Access denied.');
+      setLoading(false);
+      return;
+    }
+
+    sessionStorage.setItem('sp_admin', '1');
+    navigate('/admin/dashboard');
   }
 
   return (
@@ -34,7 +58,6 @@ export default function AdminLogin() {
       {/* Background blobs */}
       <div className="adml-blob adml-blob-1"/>
       <div className="adml-blob adml-blob-2"/>
-
       <div className="adml-card">
         {/* Left panel */}
         <div className="adml-left">
@@ -52,7 +75,6 @@ export default function AdminLogin() {
             ))}
           </div>
         </div>
-
         {/* Right panel */}
         <div className="adml-right">
           <div className="adml-right-header">
@@ -61,10 +83,8 @@ export default function AdminLogin() {
             </div>
             <span className="adml-right-brand">SmartProfile</span>
           </div>
-
           <h1 className="adml-title">Welcome back</h1>
           <p className="adml-sub">Sign in to your admin account</p>
-
           <form onSubmit={submit} noValidate className="adml-form">
             <div className="adml-field">
               <label className="adml-label">Email address</label>
@@ -72,7 +92,7 @@ export default function AdminLogin() {
                 <FaEnvelope size={14} className="adml-input-icon"/>
                 <input
                   type="email"
-                  placeholder="admin@smartprofile.com"
+                  placeholder="admin@example.com"
                   value={fields.email}
                   onChange={e => set('email', e.target.value)}
                   autoComplete="off"
@@ -80,7 +100,6 @@ export default function AdminLogin() {
                 />
               </div>
             </div>
-
             <div className="adml-field">
               <label className="adml-label">Password</label>
               <div className="adml-input-wrap">
@@ -98,11 +117,9 @@ export default function AdminLogin() {
                 </button>
               </div>
             </div>
-
             {error && (
               <div className="adml-error">{error}</div>
             )}
-
             <button type="submit" className="adml-submit" disabled={loading}>
               {loading
                 ? <><span className="adml-btn-spinner"/> Signing in…</>
@@ -110,7 +127,6 @@ export default function AdminLogin() {
               }
             </button>
           </form>
-
           <p className="adml-footer">Restricted access — authorized personnel only.</p>
         </div>
       </div>
